@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Rise of Craft NA Brewing — NA Beer Finder</title>
+  <meta name="description" content="How non-alcoholic brewing evolved from a flat afterthought into a genuine craft category — the breweries, brewing techniques, and cultural shift behind today's impressive NA beers.">
+  <meta name="keywords" content="craft non-alcoholic beer, NA brewing, Athletic Brewing, alcohol-free craft beer, mindful drinking, NA beer trends">
+  <link rel="canonical" href="https://nabfinder.com/blog-craft-na-brewing.html">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NA Beer Finder">
+  <meta property="og:title" content="The Rise of Craft NA Brewing">
+  <meta property="og:description" content="How non-alcoholic brewing evolved into a genuine craft category — the breweries, techniques, and cultural shift behind today's impressive NA beers.">
+  <meta property="og:url" content="https://nabfinder.com/blog-craft-na-brewing.html">
+  <meta property="og:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Rise of Craft NA Brewing">
+  <meta name="twitter:description" content="How non-alcoholic brewing evolved into a genuine craft category — the breweries, techniques, and cultural shift behind it.">
+  <meta name="twitter:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #1a1a2e;
+      --accent:        #f5a623;
+      --accent-dim:    rgba(245, 166, 35, 0.15);
+      --accent-border: rgba(245, 166, 35, 0.25);
+      --text:          #f5f0e8;
+      --muted:         rgba(245, 240, 232, 0.50);
+      --card-bg:       rgba(255, 255, 255, 0.045);
+      --card-border:   rgba(245, 166, 35, 0.18);
+      --nav-h:         60px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-top: var(--nav-h);
+    }
+
+    /* ============================================================
+       SITE NAV
+    ============================================================ */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--bg);
+      border-bottom: 1px solid rgba(245, 166, 35, 0.12);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-link:hover  { color: var(--text); }
+    .nav-link.active { color: var(--accent); }
+
+    /* ============================================================
+       ARTICLE HERO
+    ============================================================ */
+    .article-hero {
+      position: relative;
+      background: linear-gradient(135deg, #7a5000 0%, #c07808 40%, #f5a623 80%, #e8c060 100%);
+      padding: 88px 28px 72px;
+      overflow: hidden;
+    }
+
+    /* Diagonal stripe texture over the gradient */
+    .article-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 20px,
+        rgba(26, 26, 46, 0.07) 20px,
+        rgba(26, 26, 46, 0.07) 21px
+      );
+      pointer-events: none;
+    }
+
+    .article-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .article-category {
+      display: inline-block;
+      background: rgba(26, 26, 46, 0.50);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .article-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      color: #1a1a2e;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: rgba(26, 26, 46, 0.70);
+      font-weight: 500;
+    }
+
+    .article-meta-sep {
+      opacity: 0.5;
+    }
+
+    /* ============================================================
+       ARTICLE BODY
+    ============================================================ */
+    .article-body {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 60px 28px 80px;
+    }
+
+    /* Back to blog breadcrumb */
+    .article-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      margin-bottom: 48px;
+      transition: color 0.2s;
+    }
+    .article-back:hover { color: var(--accent); }
+    .article-back svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* Section headings */
+    .article-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      color: var(--text);
+      line-height: 1.25;
+      margin: 52px 0 16px;
+    }
+
+    /* First h2 needs less top margin */
+    .article-h2:first-of-type { margin-top: 0; }
+
+    /* Sub-headings within sections */
+    .article-h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--accent);
+      line-height: 1.3;
+      margin: 32px 0 10px;
+      font-style: italic;
+    }
+
+    /* Body paragraphs */
+    .article-p {
+      font-size: 1.02rem;
+      color: var(--text);
+      opacity: 0.84;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .article-p:last-of-type { margin-bottom: 0; }
+
+    /* Intro paragraph — slightly larger */
+    .article-p.lead {
+      font-size: 1.1rem;
+      opacity: 0.88;
+      line-height: 1.80;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 24px;
+      margin: 44px 0;
+      line-height: 1.58;
+    }
+
+    /* Inline beer name highlight — amber + semi-bold so they pop when skimming */
+    .beer-name {
+      font-weight: 600;
+      font-style: normal;
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    /* Horizontal rule between major sections */
+    .article-rule {
+      border: none;
+      border-top: 1px solid rgba(245, 166, 35, 0.14);
+      margin: 52px 0;
+    }
+
+    /* Numbered/bulleted list */
+    .article-list {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .article-list li {
+      display: flex;
+      gap: 14px;
+      font-size: 1.02rem;
+      color: var(--text);
+      opacity: 0.84;
+      line-height: 1.7;
+    }
+
+    .article-list-marker {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    .article-cta {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 40px 36px;
+      text-align: center;
+      margin-top: 64px;
+    }
+
+    .article-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .article-cta p {
+      font-size: 0.97rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #1a1a2e;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 48px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245, 166, 35, 0.38);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      border-top: 1px solid rgba(245, 166, 35, 0.10);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy { font-size: 0.82rem; color: var(--muted); }
+
+    .footer-links { display: flex; gap: 24px; }
+
+    .footer-link {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: var(--accent); }
+
+    /* ============================================================
+       MOBILE
+    ============================================================ */
+    @media (max-width: 480px) {
+      .article-hero { padding: 64px 20px 52px; }
+      .article-body { padding: 44px 20px 60px; }
+      .article-cta { padding: 28px 20px; }
+      .nav-links { gap: 20px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PERSISTENT NAVIGATION
+       Active page: Blog
+  ============================================================ -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">NA Beer Finder</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="blog.html"  class="nav-link active">Blog</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       ARTICLE HERO
+  ============================================================ -->
+  <header class="article-hero">
+    <div class="article-hero-inner">
+      <span class="article-category">Industry Trends</span>
+      <h1 class="article-hero-title">The Rise of Craft<br>NA Brewing</h1>
+      <div class="article-meta">
+        <span>NA Beer Finder Team</span>
+        <span class="article-meta-sep">·</span>
+        <time datetime="2024-12-04">December 4, 2024</time>
+        <span class="article-meta-sep">·</span>
+        <span>8 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       ARTICLE BODY
+  ============================================================ -->
+  <main>
+    <div class="article-body">
+
+      <!-- Back link -->
+      <a href="blog.html" class="article-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Blog
+      </a>
+
+      <!-- ---- INTRO ---- -->
+      <p class="article-p lead">
+        For most of beer history, "non-alcoholic" was a polite euphemism for something that looked vaguely like beer, smelled a little like it, and tasted like neither. Flat, oddly sweet, carrying a faint metallic aftertaste — the type of thing you ordered under duress and quietly resolved never to repeat.
+      </p>
+      <p class="article-p lead">
+        In the last decade, that changed so completely and so fast that the old reputation is almost unrecognizable from where the category sits today.
+      </p>
+      <p class="article-p">
+        Non-alcoholic beer is now one of the fastest-growing segments in the entire drinks industry. Breweries that wouldn't have entertained the idea five years ago are committing serious fermentation capacity, R&amp;D budgets, and genuine brewing talent to making NA beer that competes on its own merits — not just with other NA options, but with alcoholic beer. Understanding how that happened, and why the results are so much better than what came before, is the story this piece sets out to tell.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- ---- SECTION 1: THE BAD OLD DAYS ---- -->
+      <h2 class="article-h2">Where NA Beer Started — and Why It Was So Bad</h2>
+
+      <p class="article-p">
+        Non-alcoholic beer isn't a new concept. <span class="beer-name">Clausthaler Original</span> — from the German brewery that still produces it — has been on shelves since 1979, making it one of the oldest continuously produced NA beers in the world. It was, for its time, genuinely ambitious. And yet for decades the mainstream options remained a short, uninspiring list: Clausthaler, Buckler, O'Doul's, Beck's Blue. If you grew up drinking beer in the 1990s or early 2000s and tried one of these, your opinion of the category was almost certainly shaped by that experience.
+      </p>
+      <p class="article-p">
+        That opinion was not wrong. These early options were largely poor, and the reason was both technical and economic. Removing alcohol from fermented beer without simultaneously destroying what makes it taste like beer is genuinely difficult. The dominant industrial methods of the era used high heat or aggressive filtration to strip out the alcohol — and in the process, stripped out most of the aromatic compounds, delicate esters, and malt character that beer drinkers actually care about. What remained was a diminished thing: technically beer, functionally a shadow of one.
+      </p>
+      <p class="article-p">
+        And because the market for NA beer was small and relatively undiscriminating, there was limited commercial incentive to do better. That began to change around 2015 — and by 2018, it had changed completely.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- ---- SECTION 2: THE ATHLETIC BREWING WATERSHED ---- -->
+      <h2 class="article-h2">The Moment Everything Changed</h2>
+
+      <p class="article-p">
+        The story of modern NA craft beer has a clear turning point, and it has a name: Athletic Brewing Company, launched in Stratford, Connecticut in 2018 by Bill Shufelt and head brewer John Walker.
+      </p>
+      <p class="article-p">
+        Their premise was philosophically different from everything that had come before. Rather than brewing alcoholic beer and then attempting to remove the alcohol — the approach that had produced so many disappointing results — Athletic built a brewery designed from day one to produce non-alcoholic beer. Their process works with fermentation rather than against it, developing full flavour without generating the alcohol that would then need to be extracted.
+      </p>
+      <p class="article-p">
+        The results were hard to argue with. <span class="beer-name">Run Wild IPA</span> — their flagship — became one of the best-selling craft IPAs in the United States. Not one of the best-selling NA craft IPAs: one of the best-selling craft IPAs, period, competing directly with its alcoholic counterparts in grocery stores, bottle shops, and bars. <span class="beer-name">Free Wave Hazy IPA</span> followed, cementing Athletic's reputation as a serious brewing operation whose beers happened to contain no alcohol, rather than a novelty item marketed at people who'd given up something they wanted.
+      </p>
+
+      <div class="pull-quote">
+        "Athletic built a brewery designed from day one to produce non-alcoholic beer — working with fermentation rather than against it."
+      </div>
+
+      <p class="article-p">
+        The commercial signal this sent to the rest of the industry was impossible to ignore. A brewery dedicated exclusively to NA beer had become one of the most successful craft beer brands in the country. The question of whether great NA beer was possible had been definitively answered. Now the question was who else would make it.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- ---- SECTION 3: THE BIG NAMES FOLLOW ---- -->
+      <h2 class="article-h2">Why Major Breweries Started Taking It Seriously</h2>
+
+      <p class="article-p">
+        When Athletic's numbers became public knowledge, the industry response was swift. Established brands understood that the NA beer drinker — far from being a niche, apologetic consumer — was increasingly the same person who had previously bought premium craft lager, and was willing to pay premium prices for quality.
+      </p>
+      <p class="article-p">
+        <span class="beer-name">Guinness 0.0</span> launched in 2021 after years of reported development, using cold filtration to preserve the iconic nitrogen-charged creaminess that defines the original. Achieving that characteristic cascade and creamy head without alcohol was a significant technical challenge, and the result — for the many people whose relationship with Guinness is inseparable from the ritual of watching it settle — holds up remarkably well.
+      </p>
+      <p class="article-p">
+        <span class="beer-name">BrewDog Punk AF</span> brought the same approach to the craft IPA world, producing an alcohol-free version of their flagship Punk IPA with enough hop character to be recognizable as the original's sibling rather than its pale imitation. <span class="beer-name">Lagunitas IPNA</span> took the bold, resinous West Coast IPA sensibility from Petaluma, California — a style that had defined a generation of American craft beer — and translated it into a format that could be enjoyed at any time of day. These weren't rushed products. They were deliberate investments by established brands who understood that getting the execution right mattered, because the bar had been raised.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- ---- SECTION 4: THE CRAFT-ONLY PRODUCERS ---- -->
+      <h2 class="article-h2">The Breweries Built Entirely Around NA</h2>
+
+      <p class="article-p">
+        Parallel to the major brand investments, a separate wave of craft operations emerged whose entire identity was non-alcoholic from the start — not a side project, not a brand extension, but the whole point.
+      </p>
+
+      <h3 class="article-h3">Big Drop Brewing</h3>
+      <p class="article-p">
+        Founded in London in 2016 specifically to make non-alcoholic beer, Big Drop proved early that you didn't need a famous alcoholic counterpart to build a serious NA reputation. Their <span class="beer-name">Galactic Milk Stout</span> — rich with dark chocolate, a smooth lactose creaminess, and genuine roasted depth — became one of the beers that changed sceptics' minds about what the dark end of the NA spectrum could do. It demonstrated something important: that the malt character at the heart of a great stout comes from the grain, not the alcohol, and can survive the NA brewing process almost entirely intact.
+      </p>
+
+      <h3 class="article-h3">Drop Bear Beer Co.</h3>
+      <p class="article-p">
+        Out of Wales, Drop Bear built their reputation on bold, flavourful beers that made no concessions to the expectation that alcohol-free meant toned-down. Their <span class="beer-name">Bonfire Stout</span> — smoky, complex, with a long finish — is the kind of beer that earns its place on the shelf on flavour alone, without the NA qualifier doing any of the work. It's a beer for people who liked drinking beer, not a substitute for people who wish they could.
+      </p>
+
+      <h3 class="article-h3">Bravus Brewing</h3>
+      <p class="article-p">
+        California-based Bravus built a full-range craft brewery around the NA format: IPAs, stouts, goses, seasonal releases. Their <span class="beer-name">Oatmeal Dark</span> earned consistent praise from stout lovers for achieving the thick, silky mouthfeel that most NA dark beers struggle to replicate. At a moment when the category was proving itself capable of making good lagers and IPAs, Bravus was pushing into the more technically demanding territory of full-flavoured dark beers — and succeeding.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- ---- SECTION 5: WHAT MAKES MODERN NA BEER TASTE GOOD ---- -->
+      <h2 class="article-h2">The Science Behind Better NA Beer</h2>
+
+      <p class="article-p">
+        The improvement in NA beer quality isn't accidental. It reflects real advances in brewing technique, ingredient selection, and an accumulated understanding of how flavour compounds behave when alcohol is removed from the equation.
+      </p>
+      <p class="article-p">
+        Hop-forward styles — IPAs, pale ales — have always translated to NA format more cleanly than most, for a straightforward reason: the aromatic compounds responsible for hop character are added late in the brewing process, often through dry hopping after fermentation, and they don't depend on alcohol to survive. What you taste in a great hoppy beer — the citrus, the pine, the tropical fruit — is largely still there in the NA version. This is why <span class="beer-name">Mikkeller Drink'in The Sun</span>, from the Copenhagen brewery known for boundary-pushing flavour work, manages to deliver a soft, hazy wheat character that reads as genuinely fresh and lively rather than approximated.
+      </p>
+      <p class="article-p">
+        Lager styles, meanwhile, have benefited from a renewed commitment to process. <span class="beer-name">Lucky Saint Unfiltered Lager</span> — brewed in Bavaria using German techniques that emphasise extended cold conditioning — develops a malt complexity and body that simply wasn't achievable with earlier production shortcuts. <span class="beer-name">Brooklyn Special Effects Hoppy Amber</span> goes further, adding a dry-hop addition to a lager base to create something that sits between styles: a floral, slightly hoppy character that distinguishes it clearly from anything in the mass-market zero-alcohol section.
+      </p>
+      <p class="article-p">
+        One of the most consistent challenges in NA brewing is mouthfeel — the body and weight that alcohol naturally contributes to a beer. Serious producers have addressed this through careful ingredient choices: oats, wheat, and lactose for dark and hazy styles; extended lagering for lagers; nitrogen infusion for stouts. The result is that the thin, watery quality that defined early NA beer has become, for the better producers, a solved problem.
+      </p>
+
+      <div class="pull-quote">
+        "The thin, watery quality that defined early NA beer has become, for the better producers, a solved problem."
+      </div>
+
+      <hr class="article-rule">
+
+      <!-- ---- SECTION 6: THE CULTURAL SHIFT ---- -->
+      <h2 class="article-h2">The Mindful Drinking Movement and What It Made Possible</h2>
+
+      <p class="article-p">
+        It would be incomplete to tell this story without acknowledging the cultural change that provided the commercial foundation for all of it. The "mindful drinking" movement — encompassing Dry January, Sober October, and a broader trend of adults in their 30s, 40s, and 50s reassessing their relationship with alcohol — created a market that simply didn't exist at sufficient scale before.
+      </p>
+      <p class="article-p">
+        When craft breweries understood that the potential customer for a premium NA beer was increasingly the same person who used to buy a premium craft lager — experienced, opinionated, unwilling to compromise on flavour, and willing to pay accordingly — the investment calculus changed. <span class="beer-name">Partake IPA</span> from Canadian brand Partake Brewing followed exactly this trajectory: built from the beginning for the craft beer drinker who wanted to drink less, not the drinker who had never developed a taste for beer in the first place.
+      </p>
+      <p class="article-p">
+        The stigma that once attached to ordering a non-alcoholic beer has, for most social contexts, largely evaporated. It's now a preference, like choosing a pale ale over a porter — a flavour decision, not a statement about anything else. That cultural normalisation has made it easier for more people to explore the category honestly, which in turn has driven the demand that has funded further quality improvements.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- ---- SECTION 7: WHAT'S NEXT ---- -->
+      <h2 class="article-h2">Where the Category Is Headed</h2>
+
+      <p class="article-p">
+        The range available today is substantially broader than it was even three years ago, and the trajectory points clearly toward further expansion. Barrel-aged NA beers — using the same oak and spirit barrels that have transformed craft beer over the last two decades — are emerging from a handful of pioneering producers. Wild-fermented NA sours, built around the genuine acidity of mixed fermentation rather than added flavourings, represent a technically ambitious frontier that a few breweries are already crossing.
+      </p>
+      <p class="article-p">
+        Producers who have been quietly building expertise for decades are also getting more recognition. <span class="beer-name">Clausthaler Dry Hopped</span> — from the German brewery whose original NA lager predates the current movement by forty years — applies modern hop techniques to a classic European lager base, demonstrating that heritage and innovation aren't mutually exclusive. The range of styles, producers, and approaches has never been wider.
+      </p>
+      <p class="article-p">
+        What that means, practically, is that wherever you are on the beer-drinking spectrum — whether you've spent years working through IPAs, or whether you've always reached for a lager on a Friday evening, or whether you simply want to see what the fuss is about — there is almost certainly a non-alcoholic beer made by people who care deeply about it that was designed specifically with your palate in mind.
+      </p>
+      <p class="article-p">
+        The story of craft NA brewing is, in the end, a story about what happens when serious people decide a problem is worth solving properly. They solved it. The rest is just finding the right beer for you.
+      </p>
+
+      <!-- ---- CTA SECTION ---- -->
+      <div class="article-cta">
+        <h2>Find your perfect NA beer</h2>
+        <p>Tell us about the beers you already love, and we'll match you to the non-alcoholic option most likely to suit your taste — in about two minutes.</p>
+        <a href="index.html" class="btn-primary">Take the Quiz</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2025 NA Beer Finder. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="blog.html"  class="footer-link">Blog</a>
+        <a href="about.html" class="footer-link">About</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

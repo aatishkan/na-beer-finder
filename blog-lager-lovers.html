@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Best NA Beers to Try If You Love Lagers — NA Beer Finder</title>
+  <meta name="description" content="A lager drinker's guide to non-alcoholic beer — from familiar picks like Heineken 0.0 and Corona Cero to craft standouts like Lucky Saint. Find the NA lager you'll actually enjoy.">
+  <meta name="keywords" content="best non-alcoholic lager, NA lager, alcohol-free lager, Heineken 0.0, Lucky Saint, Corona Cero, NA beer for lager drinkers">
+  <link rel="canonical" href="https://nabfinder.com/blog-lager-lovers.html">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NA Beer Finder">
+  <meta property="og:title" content="The Best NA Beers to Try If You Love Lagers">
+  <meta property="og:description" content="A lager drinker's guide to non-alcoholic beer — from familiar picks like Heineken 0.0 to craft standouts like Lucky Saint.">
+  <meta property="og:url" content="https://nabfinder.com/blog-lager-lovers.html">
+  <meta property="og:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Best NA Beers to Try If You Love Lagers">
+  <meta name="twitter:description" content="A lager drinker's guide to non-alcoholic beer — familiar picks and craft standouts to find your NA lager match.">
+  <meta name="twitter:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #1a1a2e;
+      --accent:        #f5a623;
+      --accent-dim:    rgba(245, 166, 35, 0.15);
+      --accent-border: rgba(245, 166, 35, 0.25);
+      --text:          #f5f0e8;
+      --muted:         rgba(245, 240, 232, 0.50);
+      --card-bg:       rgba(255, 255, 255, 0.045);
+      --card-border:   rgba(245, 166, 35, 0.18);
+      --nav-h:         60px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-top: var(--nav-h);
+    }
+
+    /* ============================================================
+       SITE NAV
+    ============================================================ */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--bg);
+      border-bottom: 1px solid rgba(245, 166, 35, 0.12);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-link:hover  { color: var(--text); }
+    .nav-link.active { color: var(--accent); }
+
+    /* ============================================================
+       ARTICLE HERO
+    ============================================================ */
+    .article-hero {
+      position: relative;
+      background: linear-gradient(135deg, #8a5c00 0%, #c8780a 40%, #f0a020 80%, #ffd060 100%);
+      padding: 88px 28px 72px;
+      overflow: hidden;
+    }
+
+    .article-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 20px,
+        rgba(26, 26, 46, 0.07) 20px,
+        rgba(26, 26, 46, 0.07) 21px
+      );
+      pointer-events: none;
+    }
+
+    .article-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .article-category {
+      display: inline-block;
+      background: rgba(26, 26, 46, 0.50);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .article-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      color: #1a1a2e;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: rgba(26, 26, 46, 0.70);
+      font-weight: 500;
+    }
+
+    .article-meta-sep { opacity: 0.5; }
+
+    /* ============================================================
+       ARTICLE BODY
+    ============================================================ */
+    .article-body {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 60px 28px 80px;
+    }
+
+    .article-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      margin-bottom: 48px;
+      transition: color 0.2s;
+    }
+    .article-back:hover { color: var(--accent); }
+    .article-back svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .article-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      color: var(--text);
+      line-height: 1.25;
+      margin: 52px 0 16px;
+    }
+
+    .article-h2:first-of-type { margin-top: 0; }
+
+    .article-h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--accent);
+      line-height: 1.3;
+      margin: 32px 0 10px;
+      font-style: italic;
+    }
+
+    .article-p {
+      font-size: 1.02rem;
+      color: var(--text);
+      opacity: 0.84;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .article-p:last-of-type { margin-bottom: 0; }
+
+    .article-p.lead {
+      font-size: 1.1rem;
+      opacity: 0.88;
+      line-height: 1.80;
+    }
+
+    .pull-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 24px;
+      margin: 44px 0;
+      line-height: 1.58;
+    }
+
+    .beer-name {
+      font-weight: 600;
+      font-style: normal;
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    .article-rule {
+      border: none;
+      border-top: 1px solid rgba(245, 166, 35, 0.14);
+      margin: 52px 0;
+    }
+
+    /* Beer entry block — for the more detailed per-beer breakdowns */
+    .beer-entry {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+
+    .beer-entry-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .beer-entry-body {
+      font-size: 0.97rem;
+      color: var(--text);
+      opacity: 0.80;
+      line-height: 1.72;
+      margin-bottom: 10px;
+    }
+
+    /* Placeholder buy link — subtle, clearly not yet active */
+    .buy-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid rgba(245, 240, 232, 0.18);
+      border-radius: 12px;
+      padding: 2px 10px;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    .buy-link:hover {
+      color: var(--accent);
+      border-color: rgba(245, 166, 35, 0.35);
+    }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    .article-cta {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 40px 36px;
+      text-align: center;
+      margin-top: 64px;
+    }
+
+    .article-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .article-cta p {
+      font-size: 0.97rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #1a1a2e;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 48px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245, 166, 35, 0.38);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      border-top: 1px solid rgba(245, 166, 35, 0.10);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy { font-size: 0.82rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-link {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: var(--accent); }
+
+    /* ============================================================
+       MOBILE
+    ============================================================ */
+    @media (max-width: 480px) {
+      .article-hero { padding: 64px 20px 52px; }
+      .article-body { padding: 44px 20px 60px; }
+      .article-cta { padding: 28px 20px; }
+      .nav-links { gap: 20px; }
+      .beer-entry { padding: 16px 16px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PERSISTENT NAVIGATION
+  ============================================================ -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">NA Beer Finder</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="blog.html"  class="nav-link active">Blog</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       ARTICLE HERO
+  ============================================================ -->
+  <header class="article-hero">
+    <div class="article-hero-inner">
+      <span class="article-category">Beer Guide</span>
+      <h1 class="article-hero-title">The Best NA Beers to Try<br>If You Love Lagers</h1>
+      <div class="article-meta">
+        <span>NA Beer Finder Team</span>
+        <span class="article-meta-sep">·</span>
+        <time datetime="2026-03-14">March 14, 2026</time>
+        <span class="article-meta-sep">·</span>
+        <span>7 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       ARTICLE BODY
+  ============================================================ -->
+  <main>
+    <div class="article-body">
+
+      <a href="blog.html" class="article-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Blog
+      </a>
+
+      <!-- INTRO -->
+      <p class="article-p lead">
+        If you're a lager drinker looking to explore non-alcoholic beer, you're in better shape than you might think. Lager is the most popular style of beer on earth — which means more breweries have been working to perfect NA lager for longer than any other style. The quality at the top end is genuinely impressive. And unlike, say, a dedicated sour fan trying to find an NA equivalent, lager is built around clean, crisp, subtle flavour — a profile that turns out to be relatively forgiving to the NA brewing process.
+      </p>
+      <p class="article-p">
+        Whether you reach for a Coors Light at a backyard cookout, a Heineken at a bar, or a Corona with a squeeze of lime on a hot day, there's an NA lager that will feel familiar, satisfying, and — at the better end of the market — genuinely good. Here's a guide to the best options, from the closest match to your current beer up to the craft picks worth seeking out.
+      </p>
+
+      <p class="article-p" style="font-size:0.88rem; color:var(--muted); font-style:italic;">
+        <em>Buy links are coming — we're finalising affiliate partnerships to bring you the best prices on these beers. Watch this space.</em>
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 1 -->
+      <h2 class="article-h2">Start Where You Are — The Familiar Options</h2>
+
+      <p class="article-p">
+        If your everyday beer is a mass-market domestic lager, the simplest entry point is the NA version of what you already drink — or a direct equivalent in style and character.
+      </p>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Heineken 0.0</span></p>
+        <p class="beer-entry-body">The most recognisable mass-market NA lager globally, and the benchmark against which most others are measured. Clean, crisp, properly carbonated, and free of the metallic off-notes that plagued earlier NA lagers. If you're a regular Heineken drinker, this is the closest match in the category. A solid bridge from the familiar.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Budweiser Zero</span></p>
+        <p class="beer-entry-body">Anheuser-Busch's alcohol-free take on one of the world's most-consumed lagers. Hits the same clean, lightly malty, slightly sweet profile that Bud drinkers expect — familiar and approachable, with no off-notes. The most natural starting point for anyone whose fridge regularly contains the red can.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Corona Cero</span></p>
+        <p class="beer-entry-body">If Corona is your go-to — particularly on a warm afternoon — Corona Cero delivers the same light, crisp, slightly sweet Mexican lager profile that's made the original so enduring. Best with the ritual squeeze of lime, naturally.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Coors Edge</span></p>
+        <p class="beer-entry-body">Clean and light, firmly in the Coors tradition. It won't surprise you — but Coors drinkers generally aren't looking to be surprised. If you reach for a Coors Light out of habit and comfort, this is the most recognisable step into NA lager.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 2 -->
+      <h2 class="article-h2">Step Up — More Flavour, Same Approachability</h2>
+
+      <p class="article-p">
+        If you're ready for a NA lager that has more going on — without dramatically departing from the style — these are the bottles worth seeking out.
+      </p>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Clausthaler Original</span></p>
+        <p class="beer-entry-body">Germany's Clausthaler brewery has been making non-alcoholic lager since 1979 — longer than any other brewery still active in the space. That experience shows. Clausthaler Original is a proper European lager: biscuity, mildly bitter, with a dry, clean finish. It tastes like a lager made by people who've been making lager for a very long time. The category benchmark at this tier.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Clausthaler Dry Hopped</span></p>
+        <p class="beer-entry-body">A more modern take from the same brewery — the Original's clean German lager base with a dry-hop addition that brings a floral, lightly citrusy lift. It's a lager that tastes freshly brewed, which is a quality harder to achieve than it sounds. If you've ever picked up a pilsner and wanted just a little more going on, this is a very good answer.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Bitburger Drive</span></p>
+        <p class="beer-entry-body">Bitburger is one of Germany's most respected pilsner breweries, and their NA version captures the style's characteristic crisp, assertively bitter profile with unusual accuracy. If you've ever preferred a Bitburger to a Heineken and wondered whether the same preference would carry through to the NA versions — it does.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Lucky Saint Unfiltered Lager</span></p>
+        <p class="beer-entry-body">Brewed in Germany to a recipe designed specifically for the NA format, Lucky Saint is the premium-tier option in this entire category. Unfiltered, with a slightly hazy appearance and more body than any filtered lager on this list — it's the NA you order when you want to feel like you're having a proper drink. Worth the step up.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <div class="pull-quote">
+        "Lucky Saint is brewed in Germany to a recipe designed specifically for the NA format — and it shows. More body, more depth, and none of the compromises."
+      </div>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 3 -->
+      <h2 class="article-h2">International Picks — Premium European Lagers</h2>
+
+      <p class="article-p">
+        For those who gravitate toward specific European or international lager styles, the NA market has expanded meaningfully in recent years.
+      </p>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Peroni Nastro Azzurro 0.0%</span></p>
+        <p class="beer-entry-body">Italy's most recognisable premium lager in a non-alcoholic format. The classic clean, dry, slightly bitter Italian pilsner profile translates well — a beer that earns its place at a dinner table rather than just at a bar. Particularly good alongside food, as you'd expect from an Italian beer.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Estrella Damm Daura Damm 0.0%</span></p>
+        <p class="beer-entry-body">From Spain's Estrella Damm, this unfiltered lager was originally developed as a gluten-free beer and has become a strong NA option in its own right. Light, malty, with a crisp clean finish — and one of the better choices for pairing with food, particularly anything Mediterranean.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Carlsberg 0.0</span></p>
+        <p class="beer-entry-body">A faithful NA version of one of the world's best-known lager brands. Carlsberg's process produces a beer with the same clean, dry Danish lager profile as the original. It won't surprise you — but it will reliably satisfy, which is exactly what a Carlsberg drinker is looking for.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 4 -->
+      <h2 class="article-h2">The Craft End — For the Curious Lager Drinker</h2>
+
+      <p class="article-p">
+        If you've been a lager drinker all your life but have occasionally been curious about craft beer without fully committing, these NA options offer an interesting bridge.
+      </p>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Mikkeller Racing Beer</span></p>
+        <p class="beer-entry-body">Copenhagen's Mikkeller brewing operation is known for precise, flavour-forward work, and their Racing Beer NA lager applies that same attention to the most minimal of styles. Clean and sessionable with a subtle malt character that distinguishes it from mass-market options — without being showy about it. For the lager drinker who wants to drink something that has clearly been made with craft and intention.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <div class="beer-entry">
+        <p class="beer-entry-name"><span class="beer-name">Brooklyn Brewery Special Effects Hoppy Amber</span></p>
+        <p class="beer-entry-body">Technically an amber ale rather than a straight lager, but brewed and positioned as a session-friendly everyday drink for exactly the person this article is written for. Brooklyn adds a dry-hop addition that delivers a floral, gently hoppy character — a step toward the craft world that won't alienate a lifelong lager drinker. If you've ever been curious about craft beer but found IPAs too bitter, this is a very good starting place.</p>
+        <a href="#" class="buy-link">[Buy Link Coming Soon]</a>
+      </div>
+
+      <hr class="article-rule">
+
+      <!-- CLOSING -->
+      <h2 class="article-h2">Where to Start</h2>
+
+      <p class="article-p">
+        If you're new to NA beer and want the most familiar starting point: <span class="beer-name">Heineken 0.0</span> or the NA version of whatever lager you currently drink most. Neither will disappoint, and both set reasonable expectations for the category.
+      </p>
+      <p class="article-p">
+        If you want to experience what the premium end of NA lager looks like: go straight to <span class="beer-name">Lucky Saint Unfiltered Lager</span>. It's the beer that most convincingly answers the question "can NA lager actually be as satisfying as the real thing?" with a persuasive yes.
+      </p>
+      <p class="article-p">
+        And if you want a personalised recommendation based on the specific lagers you already enjoy — plus whatever else is in your rotation — the quiz below takes about two minutes and does the matching work for you.
+      </p>
+
+      <!-- CTA -->
+      <div class="article-cta">
+        <h2>Not sure which NA lager to try first?</h2>
+        <p>Tell us about the beers you already enjoy, and we'll match you to the non-alcoholic option most likely to suit your taste — across all styles, not just lager.</p>
+        <a href="index.html" class="btn-primary">Take the Quiz</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2025 NA Beer Finder. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="blog.html"  class="footer-link">Blog</a>
+        <a href="about.html" class="footer-link">About</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

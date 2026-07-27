@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — NA Beer Finder</title>
+  <meta name="description" content="How NA Beer Finder works: a taste-matching quiz that analyzes your palate from the beers you know and recommends your top 3 non-alcoholic beers. Learn about our algorithm, rating scale, and the NAB mission.">
+  <meta name="keywords" content="about NA Beer Finder, how it works, non-alcoholic beer quiz, beer recommendation algorithm, NAB, non-alcoholic beverages">
+  <link rel="canonical" href="https://nabfinder.com/about.html">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NA Beer Finder">
+  <meta property="og:title" content="About NA Beer Finder">
+  <meta property="og:description" content="How our taste-matching quiz analyzes your palate and recommends your top 3 non-alcoholic beers — plus the algorithm, rating scale, and NAB mission behind it.">
+  <meta property="og:url" content="https://nabfinder.com/about.html">
+  <meta property="og:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="About NA Beer Finder">
+  <meta name="twitter:description" content="How our taste-matching quiz analyzes your palate and recommends your top 3 non-alcoholic beers.">
+  <meta name="twitter:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #1a1a2e;
+      --accent:        #f5a623;
+      --accent-dim:    rgba(245, 166, 35, 0.15);
+      --accent-border: rgba(245, 166, 35, 0.25);
+      --text:          #f5f0e8;
+      --muted:         rgba(245, 240, 232, 0.50);
+      --card-bg:       rgba(255, 255, 255, 0.045);
+      --card-border:   rgba(245, 166, 35, 0.18);
+      --nav-h:         60px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-top: var(--nav-h);
+    }
+
+    /* ============================================================
+       SITE NAV — identical across all pages
+    ============================================================ */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--bg);
+      border-bottom: 1px solid rgba(245, 166, 35, 0.12);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-link:hover  { color: var(--text); }
+    .nav-link.active { color: var(--accent); }
+
+    /* ============================================================
+       PAGE LAYOUT
+    ============================================================ */
+    .page-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Section spacing rhythm */
+    .about-section {
+      padding: 56px 0;
+      border-bottom: 1px solid rgba(245, 166, 35, 0.08);
+    }
+    .about-section:last-of-type { border-bottom: none; }
+
+    /* ============================================================
+       ABOUT HERO
+    ============================================================ */
+    .about-hero {
+      padding: 72px 0 60px;
+      border-bottom: 1px solid rgba(245, 166, 35, 0.10);
+    }
+
+    .about-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .about-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      max-width: 680px;
+    }
+
+    .about-hero-lead {
+      font-size: 1.08rem;
+      color: var(--text);
+      opacity: 0.82;
+      line-height: 1.75;
+      max-width: 600px;
+    }
+
+    /* ============================================================
+       SECTION TYPOGRAPHY
+    ============================================================ */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-body {
+      font-size: 0.97rem;
+      color: var(--text);
+      opacity: 0.80;
+      line-height: 1.75;
+      max-width: 640px;
+    }
+
+    .section-body + .section-body {
+      margin-top: 14px;
+    }
+
+    /* Amber accent lead line */
+    .accent-lead {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--accent);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      max-width: 600px;
+    }
+
+    /* ============================================================
+       HOW IT WORKS — Three-step flow diagram (CSS/SVG only)
+    ============================================================ */
+    .flow-diagram {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      margin: 36px 0 8px;
+    }
+
+    /* Each step node */
+    .flow-node {
+      flex: 1;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* SVG icon container */
+    .flow-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--accent-dim);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flow-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .flow-node-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .flow-node-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Step number badge */
+    .flow-step-num {
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* Arrow connector between nodes */
+    .flow-arrow {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+      padding-top: 28px; /* vertically align with icon center */
+      color: var(--accent);
+    }
+
+    .flow-arrow svg {
+      width: 22px;
+      height: 22px;
+      opacity: 0.65;
+    }
+
+    /* Stack vertically on small screens */
+    @media (max-width: 600px) {
+      .flow-diagram {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+      }
+      .flow-node { width: 100%; }
+      .flow-arrow {
+        padding: 6px 0;
+        transform: rotate(90deg);
+      }
+    }
+
+    /* ============================================================
+       DIMENSION PILLS — list of 8 flavor dimensions
+    ============================================================ */
+    .dim-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .dim-pill {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.80rem;
+      font-weight: 500;
+      text-transform: capitalize;
+      letter-spacing: 0.03em;
+    }
+
+    /* ============================================================
+       RATING SCALE TABLE
+    ============================================================ */
+    .rating-list {
+      list-style: none;
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .rating-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .rating-name {
+      font-weight: 600;
+      min-width: 60px;
+      color: var(--text);
+    }
+
+    .rating-desc {
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    .cta-section {
+      padding: 56px 0 72px;
+    }
+
+    .cta-box {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 40px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .cta-box-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .cta-box-text p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #1a1a2e;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 42px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245, 166, 35, 0.38);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      border-top: 1px solid rgba(245, 166, 35, 0.10);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-link {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: var(--accent); }
+
+    /* ============================================================
+       MOBILE
+    ============================================================ */
+    @media (max-width: 480px) {
+      .about-hero { padding: 48px 0 40px; }
+      .about-section { padding: 40px 0; }
+      .cta-box { padding: 28px 22px; }
+      .nav-links { gap: 20px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PERSISTENT NAVIGATION
+       Active page: About
+  ============================================================ -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">NA Beer Finder</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="blog.html"  class="nav-link">Blog</a></li>
+        <li><a href="about.html" class="nav-link active">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ============================================================
+         HERO
+    ============================================================ -->
+    <div class="about-hero">
+      <div class="page-inner">
+        <p class="about-kicker">About This Site</p>
+        <h1 class="about-hero-title">Helping you find great beer — without the alcohol.</h1>
+        <p class="about-hero-lead">
+          NA Beer Finder is a free, quiz-based recommendation tool. Rate a handful of familiar beer styles — at least five to get started — and we'll match you to your top three non-alcoholic beers, each with a percentage match score. No sign-ups, no ads — just a better way to discover NA beer.
+        </p>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SECTION 1 — WHY WE BUILT THIS
+    ============================================================ -->
+    <section class="about-section">
+      <div class="page-inner">
+        <h2 class="section-title">Why We Built This</h2>
+        <p class="accent-lead">"There are a hundred NA beers out there. Which one do I actually buy?"</p>
+        <p class="section-body">
+          That's the problem we kept running into. The non-alcoholic beer market has exploded — it's fantastic news, but it also makes discovery harder. Walking into a bottle shop and staring at a shelf of NA options you've never tasted is daunting. Reviews help, but they tell you what a beer tastes like, not whether it matches <em>your</em> preferences.
+        </p>
+        <p class="section-body">
+          We built NA Beer Finder to solve exactly this. Instead of reading reviews, you rate beers you already know well — and we do the matching for you, using the same flavour logic that sits behind how your palate actually works.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2 — HOW IT WORKS (plain English + flow diagram)
+    ============================================================ -->
+    <section class="about-section">
+      <div class="page-inner">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-body">
+          The whole process takes about two minutes. Here's what happens under the hood:
+        </p>
+
+        <!-- Three-step flow diagram (CSS/SVG only) -->
+        <div class="flow-diagram" aria-label="How the recommendation process works">
+
+          <!-- Step 1: Rate beers -->
+          <div class="flow-node">
+            <span class="flow-step-num">Step 1</span>
+            <div class="flow-icon" aria-hidden="true">
+              <!-- Simple beer can / mug outline icon -->
+              <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="8" width="14" height="15" rx="2"
+                      stroke="rgba(245,166,35,0.9)" stroke-width="1.8"/>
+                <path d="M 19 11 Q 23 11 23 14.5 Q 23 18 19 18"
+                      stroke="rgba(245,166,35,0.9)" stroke-width="1.8"
+                      stroke-linecap="round" fill="none"/>
+                <line x1="7" y1="5" x2="7" y2="8"
+                      stroke="rgba(245,166,35,0.9)" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="12" y1="4" x2="12" y2="8"
+                      stroke="rgba(245,166,35,0.9)" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="17" y1="5" x2="17" y2="8"
+                      stroke="rgba(245,166,35,0.9)" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="flow-node-title">Rate Beer Styles</p>
+            <p class="flow-node-desc">Each question asks how you feel about a cluster of similar beers — "beers like X, Y, or Z." Rate as Love, Like, Meh, or Dislike, or skip any you don't know. Answer at least five to unlock your match.</p>
+          </div>
+
+          <!-- Arrow 1 → 2 -->
+          <div class="flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </div>
+
+          <!-- Step 2: Flavour profiling -->
+          <div class="flow-node">
+            <span class="flow-step-num">Step 2</span>
+            <div class="flow-icon" aria-hidden="true">
+              <!-- Bar chart icon -->
+              <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3"  y="16" width="4" height="7" rx="1"
+                      fill="rgba(245,166,35,0.7)"/>
+                <rect x="11" y="10" width="4" height="13" rx="1"
+                      fill="rgba(245,166,35,0.85)"/>
+                <rect x="19" y="5"  width="4" height="18" rx="1"
+                      fill="rgba(245,166,35,1)"/>
+              </svg>
+            </div>
+            <p class="flow-node-title">Flavour Profile Built</p>
+            <p class="flow-node-desc">Your ratings are converted into a vector across 8 flavour dimensions — hoppiness, bitterness, sweetness, and more.</p>
+          </div>
+
+          <!-- Arrow 2 → 3 -->
+          <div class="flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </div>
+
+          <!-- Step 3: NA Match -->
+          <div class="flow-node">
+            <span class="flow-step-num">Step 3</span>
+            <div class="flow-icon" aria-hidden="true">
+              <!-- Target / bullseye icon -->
+              <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="13" cy="13" r="10"
+                        stroke="rgba(245,166,35,0.5)" stroke-width="1.8"/>
+                <circle cx="13" cy="13" r="6"
+                        stroke="rgba(245,166,35,0.75)" stroke-width="1.8"/>
+                <circle cx="13" cy="13" r="2.5"
+                        fill="rgba(245,166,35,1)"/>
+              </svg>
+            </div>
+            <p class="flow-node-title">Top 3 Matches Found</p>
+            <p class="flow-node-desc">We compare your profile to all 100 NA beers in our database and surface your three closest matches — each with a percentage match score so you can see how well they fit.</p>
+          </div>
+
+        </div><!-- /.flow-diagram -->
+
+        <!-- Flavour dimensions list -->
+        <p class="section-body" style="margin-top: 32px;">
+          Every beer in our database — alcoholic and non-alcoholic — is rated 1–10 across eight flavour dimensions:
+        </p>
+        <div class="dim-pills" role="list">
+          <span class="dim-pill" role="listitem">Hoppiness</span>
+          <span class="dim-pill" role="listitem">Bitterness</span>
+          <span class="dim-pill" role="listitem">Sweetness</span>
+          <span class="dim-pill" role="listitem">Maltiness</span>
+          <span class="dim-pill" role="listitem">Body</span>
+          <span class="dim-pill" role="listitem">Carbonation</span>
+          <span class="dim-pill" role="listitem">Roastiness</span>
+          <span class="dim-pill" role="listitem">Fruitiness</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3 — THE RATING SCALE
+    ============================================================ -->
+    <section class="about-section">
+      <div class="page-inner">
+        <h2 class="section-title">The Rating Scale</h2>
+        <p class="section-body">
+          There are four ways to rate a beer, plus one special option:
+        </p>
+        <ul class="rating-list" role="list">
+          <li class="rating-row">
+            <span class="rating-swatch" style="background:#27ae60"></span>
+            <span class="rating-name">Love</span>
+            <span class="rating-desc">Strong positive signal — pushes your profile strongly toward this beer's flavours.</span>
+          </li>
+          <li class="rating-row">
+            <span class="rating-swatch" style="background:#6dbf67"></span>
+            <span class="rating-name">Like</span>
+            <span class="rating-desc">Mild positive signal — a gentler nudge in the same direction.</span>
+          </li>
+          <li class="rating-row">
+            <span class="rating-swatch" style="background:#e6a800"></span>
+            <span class="rating-name">Meh</span>
+            <span class="rating-desc">Soft negative signal — you've tried it and weren't impressed. Gently pushes your profile away.</span>
+          </li>
+          <li class="rating-row">
+            <span class="rating-swatch" style="background:#c0392b"></span>
+            <span class="rating-name">Dislike</span>
+            <span class="rating-desc">Strong negative signal — steers your recommendation firmly away from these flavours.</span>
+          </li>
+          <li class="rating-row">
+            <span class="rating-swatch" style="background: rgba(245,240,232,0.25); border: 1px solid rgba(245,240,232,0.3)"></span>
+            <span class="rating-name">Skip</span>
+            <span class="rating-desc">Haven't tried it, or can't remember. Carries zero weight — as if you never saw the question.</span>
+          </li>
+        </ul>
+        <p class="section-body" style="margin-top: 20px;">
+          <strong style="color:var(--text)">Meh ≠ Skip.</strong> This is the most important distinction in the whole system. Meh means "I've had it and didn't enjoy it." Skip means "I have no information." They affect your profile very differently.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4 — THE DATABASE
+    ============================================================ -->
+    <section class="about-section">
+      <div class="page-inner">
+        <h2 class="section-title">The Beer Database</h2>
+        <p class="section-body">
+          The quiz draws from a hand-curated database of 100 well-known alcoholic beers — spanning IPAs, stouts, lagers, hefeweizens, sours, and more. These are grouped into 25 clusters by style and flavour profile, and the quiz asks about one cluster at a time so a few quick answers cover a lot of ground. Each beer is rated across all eight flavour dimensions so we can build an accurate picture of your palate.
+        </p>
+        <p class="section-body">
+          Recommendations come from a separate pool of 100 non-alcoholic beers, covering brands like Athletic Brewing, Mikkeller, Bravus, Gruvi, Partake, Big Drop, BrewDog, Clausthaler, Guinness 0.0, and many more. The matching algorithm uses cosine similarity to rank every NA beer against your profile, then presents your top three matches — each with a percentage match score showing how closely its flavour fingerprint fits yours.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5 — WHERE WE'RE HEADED (NAB umbrella brand)
+    ============================================================ -->
+    <section class="about-section">
+      <div class="page-inner">
+        <h2 class="section-title">Where We're Headed</h2>
+        <p class="accent-lead">Great beer was just the beginning.</p>
+        <p class="section-body">
+          NA Beer Finder is the first product under <strong style="color:var(--text)">NAB</strong> — our broader home for <strong style="color:var(--text)">Non-Alcoholic Beverages</strong>. The mindful-drinking movement isn't limited to beer, and neither are we. The same taste-matching approach that pairs you with the right NA beer works just as well for spirits, wine, and beyond.
+        </p>
+        <p class="section-body">
+          Next up is an <strong style="color:var(--text)">NA Spirits Finder</strong> — applying the same quiz-and-match format to non-alcoholic gin, whiskey, and rum alternatives. Over time, NAB will grow into a single, trusted place to discover whatever you want to drink when you're skipping the alcohol — all sharing the design, the algorithm, and the philosophy you see here.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CTA BANNER
+    ============================================================ -->
+    <div class="cta-section">
+      <div class="page-inner">
+        <div class="cta-box">
+          <div class="cta-box-text">
+            <h2>Ready to find your beer?</h2>
+            <p>Takes two minutes. No sign-up required.</p>
+          </div>
+          <a href="index.html" class="btn-primary">Take the Quiz</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2025 NA Beer Finder. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="blog.html"  class="footer-link">Blog</a>
+        <a href="about.html" class="footer-link">About</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

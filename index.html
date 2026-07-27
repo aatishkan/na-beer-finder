@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NA Beer Finder — Find Your Perfect Non-Alcoholic Beer</title>
+  <meta name="description" content="Take a 2-minute taste quiz about the beers you already love and get matched to your top 3 non-alcoholic beers — across IPAs, stouts, lagers, wheat beers and more. Free, personalized NA beer recommendations.">
+  <meta name="keywords" content="non-alcoholic beer, NA beer, alcohol-free beer, beer quiz, beer recommendations, NA IPA, NA stout, NA lager">
+  <link rel="canonical" href="https://nabfinder.com/">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NA Beer Finder">
+  <meta property="og:title" content="NA Beer Finder — Find Your Perfect Non-Alcoholic Beer">
+  <meta property="og:description" content="Take a 2-minute taste quiz about beers you already love and get matched to your top 3 non-alcoholic beers. Free and personalized.">
+  <meta property="og:url" content="https://nabfinder.com/">
+  <meta property="og:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NA Beer Finder — Find Your Perfect Non-Alcoholic Beer">
+  <meta name="twitter:description" content="Take a 2-minute taste quiz about beers you already love and get matched to your top 3 non-alcoholic beers.">
+  <meta name="twitter:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="beers.js"></script>
+  <script src="algorithm.js"></script>
+  <style>
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #1a1a2e;
+      --accent:        #f5a623;
+      --accent-dim:    rgba(245, 166, 35, 0.15);
+      --accent-border: rgba(245, 166, 35, 0.25);
+      --text:          #f5f0e8;
+      --muted:         rgba(245, 240, 232, 0.50);
+      --card-bg:       rgba(255, 255, 255, 0.045);
+      --card-border:   rgba(245, 166, 35, 0.18);
+      --nav-h:         60px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       SITE NAV — fixed, full viewport width
+    ============================================================ */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--bg);
+      border-bottom: 1px solid rgba(245, 166, 35, 0.12);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-link:hover  { color: var(--text); }
+    .nav-link.active { color: var(--accent); }
+
+    /* ============================================================
+       APP CONTAINER — fills viewport below the fixed nav
+    ============================================================ */
+    #app {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0; bottom: 0;
+    }
+
+    /* ============================================================
+       SCREEN SYSTEM
+       Screens are stacked absolutely inside #app.
+       Only .active is visible; CSS opacity handles the fade.
+    ============================================================ */
+    .screen {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .screen.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* Each screen has a content wrapper that centers at a max-width
+       while the full-width background (var(--bg)) fills the screen. */
+    .screen-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ============================================================
+       SHARED COMPONENTS
+    ============================================================ */
+
+    /* Primary CTA button */
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #1a1a2e;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 52px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245, 166, 35, 0.38);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    /* Style / tag badge */
+    .style-badge {
+      display: inline-block;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 3px 13px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    /* Back arrow button — shared between quiz and results */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 2px;
+      border-radius: 6px;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: var(--text); }
+    .back-btn.hidden { visibility: hidden; pointer-events: none; }
+    .back-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ============================================================
+       SCREEN 1 — INTRO
+    ============================================================ */
+    #screen-intro {
+      /* subtle radial glow so the full-width bg feels alive */
+      background: radial-gradient(
+        ellipse 70% 60% at 50% 45%,
+        rgba(245, 166, 35, 0.055) 0%,
+        transparent 70%
+      );
+    }
+
+    #screen-intro .screen-inner {
+      padding-top: max(70px, 12vh);
+      padding-bottom: 70px;
+    }
+
+    /* Two-column on desktop, stacked on mobile */
+    .intro-layout {
+      display: flex;
+      align-items: center;
+      gap: 72px;
+    }
+
+    .intro-illustration {
+      flex: 0 0 auto;
+    }
+    .intro-illustration svg {
+      display: block;
+      filter: drop-shadow(0 16px 48px rgba(245, 166, 35, 0.20));
+    }
+
+    .intro-text { flex: 1; }
+
+    .intro-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .intro-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .intro-tagline {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 420px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 640px) {
+      .intro-layout {
+        flex-direction: column;
+        text-align: center;
+        gap: 36px;
+      }
+      .intro-tagline { max-width: 100%; }
+      #screen-intro .screen-inner {
+        padding-top: 48px;
+        padding-bottom: 48px;
+      }
+    }
+
+    /* ============================================================
+       SCREEN 2 — QUIZ
+    ============================================================ */
+
+    /* Narrower content for the quiz card — keeps it readable */
+    #screen-quiz .screen-inner {
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 0;
+      padding-bottom: 40px;
+      min-height: 100%;
+    }
+
+    /* Top bar: back arrow only */
+    .quiz-topbar {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 22px 0 14px;
+      flex-shrink: 0;
+    }
+
+    /* Beer info card */
+    .quiz-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 26px 28px 22px;
+      margin-bottom: 26px;
+      flex-shrink: 0;
+      transition: opacity 0.22s ease;
+    }
+    .quiz-card.fade-out { opacity: 0; }
+
+    .card-cluster-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .card-cluster-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .card-question {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 0;
+    }
+
+    /* Four face rating buttons in a row */
+    .face-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: clamp(10px, 4vw, 24px);
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .face-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      background: none;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .face-btn:hover  { transform: scale(1.11); }
+    .face-btn:active { transform: scale(0.94); }
+
+    .face-btn svg {
+      display: block;
+      width: clamp(62px, 15vw, 80px);
+      height: clamp(62px, 15vw, 80px);
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    .face-btn-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Skip — styled as a subtle text link, not a button */
+    .skip-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.87rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 8px 12px;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+    .skip-link:hover { color: var(--text); }
+
+    /* ============================================================
+       SCREEN 3 — RESULTS
+    ============================================================ */
+    #screen-results .screen-inner {
+      padding-top: 44px;
+      padding-bottom: 64px;
+    }
+
+    /* Top bar on results: back-to-quiz button on the left */
+    .results-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .results-eyebrow {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .results-beer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 18px;
+    }
+
+    .results-brand  { font-size: 0.95rem; color: var(--muted); }
+    .results-country{ font-size: 0.88rem; color: var(--muted); }
+
+    .results-desc {
+      font-size: 0.97rem;
+      color: var(--text);
+      opacity: 0.82;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .results-explanation {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--accent);
+      line-height: 1.55;
+      margin-bottom: 30px;
+    }
+
+    /* Horizontal flavor bar chart */
+    .flavor-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 36px;
+    }
+
+    .flavor-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--text);
+      opacity: 0.85;
+      margin-bottom: 18px;
+    }
+
+    .flavor-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .flavor-row:last-child { margin-bottom: 0; }
+
+    .flavor-dim-label {
+      width: 96px;
+      font-size: 0.78rem;
+      text-transform: capitalize;
+      color: var(--muted);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .flavor-bar-track {
+      flex: 1;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .flavor-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, rgba(245, 166, 35, 0.58), var(--accent));
+      border-radius: 4px;
+      width: 0%;
+      transition: width 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .flavor-dim-value {
+      width: 20px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .results-cta-row {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       INTRO — DUAL CTA ROW
+    ============================================================ */
+    .intro-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .intro-cta-sep {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Ghost / outline button */
+    .btn-ghost {
+      display: inline-block;
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid rgba(245, 166, 35, 0.50);
+      border-radius: 50px;
+      padding: 14px 32px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      transform: translateY(-2px);
+    }
+    .btn-ghost:active { transform: translateY(0); }
+
+    /* ============================================================
+       QUIZ — BEGINNER'S GUIDE LINK
+    ============================================================ */
+    .quiz-guide-link {
+      display: block;
+      text-align: center;
+      margin-top: 11px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-decoration: none;
+      opacity: 0.65;
+      transition: opacity 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+    .quiz-guide-link:hover { opacity: 1; color: var(--accent); }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .hidden { display: none !important; }
+
+    /* % Match badge on results tabs */
+    .result-match-pct {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    /* ============================================================
+       RESULTS — BEER IMAGE + GRACEFUL FALLBACK
+       Fixed-height, centered image area with rounded corners.
+       If the <img> fails to load (onerror), JS swaps in a styled
+       amber-on-dark placeholder so a broken-image icon never shows.
+    ============================================================ */
+    .result-image-wrap {
+      width: 100%;
+      height: 180px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+    }
+    .result-beer-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .result-image-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-align: center;
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(245, 166, 35, 0.14), rgba(245, 166, 35, 0.04));
+    }
+    .result-image-placeholder .ph-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.22;
+    }
+    .result-image-placeholder .ph-brand {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    /* ============================================================
+       QUIZ — MATCH + RECOMMENDATION PAIRED ROW
+       Shown together after 5 non-null answers. % match on left,
+       button on right. Fades in as a unit.
+    ============================================================ */
+    .match-rec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      margin-bottom: 18px;
+      opacity: 0;
+      visibility: hidden;   /* cascades to children — Playwright detects this */
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s;
+    }
+    .match-rec-row.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+    }
+
+    .live-match-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+    .live-match-pct {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .live-match-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-top: 2px;
+    }
+
+    .btn-get-rec {
+      flex-shrink: 0;
+      padding: 11px 20px;
+      background: transparent;
+      border: 1.5px solid rgba(245, 166, 35, 0.6);
+      color: var(--accent);
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-get-rec:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+
+    /* ============================================================
+       SCREEN 4 — RESULTS TABS
+    ============================================================ */
+    .results-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.83rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 7px 18px;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent-dim);
+      border-color: rgba(245, 166, 35, 0.45);
+      color: var(--accent);
+    }
+
+    /* Find It Online */
+    .results-actions {
+      margin: 16px 0 0;
+    }
+
+    .btn-find-online {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid rgba(245, 166, 35, 0.45);
+      border-radius: 50px;
+      padding: 9px 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .btn-find-online:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      transform: translateY(-1px);
+    }
+
+    /* Guide banner */
+    .results-guide-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 16px 22px;
+      margin: 32px 0 28px;
+    }
+
+    .results-guide-banner-text {
+      font-size: 0.90rem;
+      color: var(--text);
+      opacity: 0.80;
+    }
+
+    .results-guide-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .results-guide-link:hover { opacity: 0.75; }
+
+    /* ============================================================
+       MOBILE OVERRIDES
+    ============================================================ */
+    @media (max-width: 640px) {
+      .intro-cta-row { flex-direction: column; align-items: flex-start; }
+      .intro-cta-sep { display: none; }
+      .results-tabs { gap: 4px; }
+      .tab-btn { font-size: 0.77rem; padding: 6px 12px; }
+      .results-guide-banner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 400px) {
+      .face-row { gap: 8px; }
+      .quiz-card { padding: 18px 16px; }
+      .flavor-card { padding: 18px 16px; }
+      .flavor-dim-label { width: 78px; }
+      .nav-links { gap: 20px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PERSISTENT NAVIGATION
+       Active page: Home
+  ============================================================ -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">NA Beer Finder</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="blog.html"  class="nav-link">Blog</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       APP — full viewport below the nav
+  ============================================================ -->
+  <div id="app">
+
+    <!-- ==================================================
+         SCREEN 1 — INTRO
+    ================================================== -->
+    <div id="screen-intro" class="screen active">
+      <div class="screen-inner">
+        <div class="intro-layout">
+
+          <!-- Beer mug SVG illustration (CSS/SVG only, no images) -->
+          <div class="intro-illustration" aria-hidden="true">
+            <svg width="190" height="220" viewBox="0 0 190 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Golden beer fill: brighter amber at top, deeper amber at base -->
+                <linearGradient id="beer" x1="0" y1="66" x2="0" y2="204" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%"   stop-color="#f4b32e"/>
+                  <stop offset="55%"  stop-color="#e2941a"/>
+                  <stop offset="100%" stop-color="#c2790c"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Handle — glassy C-loop on the right side (stroke = thickness),
+                   drawn first so it tucks behind the mug body. -->
+              <path d="M 136 84 C 176 90 176 156 136 160" fill="none"
+                    stroke="rgba(255,224,170,0.16)" stroke-width="16" stroke-linecap="round"/>
+              <path d="M 136 84 C 176 90 176 156 136 160" fill="none"
+                    stroke="rgba(245,240,232,0.45)" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Glass body — wide cylinder, straight sides, rounded base corners.
+                   Translucent fill + cream edge stroke read as clear glass. -->
+              <path d="M 44 60 L 44 196 Q 44 204 52 204 L 128 204 Q 136 204 136 196 L 136 60 Z"
+                    fill="rgba(255,224,170,0.10)" stroke="rgba(245,240,232,0.55)" stroke-width="2.5"/>
+
+              <!-- Beer — fills the glass, inset slightly so the glass edge shows around it -->
+              <path d="M 47 68 L 133 68 L 133 194 Q 133 201 126 201 L 54 201 Q 47 201 47 194 Z"
+                    fill="url(#beer)"/>
+
+              <!-- Rising bubbles inside the beer (kept clear of the centred 0% mark) -->
+              <circle cx="67" cy="180" r="2.6" fill="rgba(255,248,230,0.75)"/>
+              <circle cx="112" cy="184" r="2.1" fill="rgba(255,248,230,0.65)"/>
+              <circle cx="63" cy="150" r="1.5" fill="rgba(255,248,230,0.6)"/>
+              <circle cx="120" cy="156" r="1.4" fill="rgba(255,248,230,0.55)"/>
+              <circle cx="74" cy="122" r="1.7" fill="rgba(255,248,230,0.6)"/>
+              <circle cx="108" cy="116" r="1.5" fill="rgba(255,248,230,0.55)"/>
+              <circle cx="90" cy="106" r="1.3" fill="rgba(255,248,230,0.5)"/>
+
+              <!-- Glass highlight — soft translucent strip down the left side -->
+              <path d="M 55 78 L 55 176" stroke="rgba(255,255,255,0.16)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M 61 82 L 61 150" stroke="rgba(255,255,255,0.10)" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- 0% mark on the front of the mug — dark for contrast on amber -->
+              <text x="90" y="150" text-anchor="middle" dominant-baseline="middle"
+                    fill="#4a2400" font-family="'Playfair Display', Georgia, serif"
+                    font-size="34" font-weight="700" letter-spacing="-1.5">0%</text>
+
+              <!-- Rim — thin ellipse marking the mug opening (foam overlaps most of it) -->
+              <ellipse cx="90" cy="61" rx="46" ry="6"
+                       fill="rgba(255,224,170,0.20)" stroke="rgba(245,240,232,0.5)" stroke-width="2"/>
+
+              <!-- Foam head — generous cream cap overflowing above the rim,
+                   built from overlapping ellipses (reused foam style from the bottle). -->
+              <g>
+                <ellipse cx="56"  cy="55" rx="17" ry="12" fill="#f5f0e8"/>
+                <ellipse cx="118" cy="55" rx="17" ry="12" fill="#f5f0e8"/>
+                <ellipse cx="86"  cy="51" rx="21" ry="14" fill="#f5f0e8"/>
+                <ellipse cx="72"  cy="47" rx="15" ry="12" fill="#f5f0e8"/>
+                <ellipse cx="103" cy="47" rx="16" ry="12" fill="#f5f0e8"/>
+                <ellipse cx="90"  cy="42" rx="13" ry="11" fill="#f5f0e8"/>
+              </g>
+
+              <!-- Foam drips — thin tapered runs down the outside of the glass.
+                   Q curves with the control point at the tip give a natural taper. -->
+              <path d="M 48 63 Q 47 88 50 88 Q 53 88 52 63 Z" fill="#f5f0e8"/>
+              <path d="M 129 61 Q 128 82 131 82 Q 134 82 133 61 Z" fill="#f5f0e8"/>
+              <path d="M 68 66 Q 67 79 70 79 Q 73 79 72 66 Z" fill="#f5f0e8" opacity="0.9"/>
+            </svg>
+          </div><!-- /.intro-illustration -->
+
+          <!-- Intro text — headline, tagline, CTA -->
+          <div class="intro-text">
+            <p class="intro-kicker">Non-Alcoholic Beer Quiz</p>
+            <h1 class="intro-title">
+              Find Your Perfect<br><em>Non-Alcoholic Beer</em>
+            </h1>
+            <p class="intro-tagline">
+              Rate five beers you already know — we'll analyse your taste and match you to the best non-alcoholic beer for your palate. Takes about two minutes.
+            </p>
+            <div class="intro-cta-row">
+              <button class="btn-primary" id="btn-start">Take the Quiz</button>
+              <span class="intro-cta-sep">or</span>
+              <a href="blog-beginners-guide.html" class="btn-ghost">Read the Beginner's Guide</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /#screen-intro -->
+
+
+    <!-- ==================================================
+         SCREEN 2 — QUIZ
+    ================================================== -->
+    <div id="screen-quiz" class="screen">
+      <div class="screen-inner">
+
+        <!-- Top bar: back arrow only -->
+        <div class="quiz-topbar">
+          <button class="back-btn hidden" id="btn-back" aria-label="Go back one question">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Back
+          </button>
+        </div>
+
+        <!-- Beer info card -->
+        <div class="quiz-card" id="quiz-card">
+          <p class="card-cluster-name" id="card-cluster">—</p>
+          <p class="card-cluster-desc" id="card-cluster-desc">—</p>
+          <p class="card-question"     id="card-question">—</p>
+        </div>
+
+        <!-- Four face rating buttons
+             Design system: all faces share identical eye style (solid white dot circles,
+             cx=35/65 cy=38 r=5.5) and consistent mouth stroke (width=5, linecap=round).
+             Mouths are clean SVG quadratic bezier arcs — control point above endpoints = frown,
+             below endpoints = smile. Straight line = neutral. -->
+        <div class="face-row" role="group" aria-label="Rate this beer">
+
+          <!-- DISLIKE — red, dot eyes, frown (control point above mouth endpoints) -->
+          <button class="face-btn" id="btn-dislike" aria-label="Dislike">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="46" fill="#c0392b" stroke="#8e1b12" stroke-width="3"/>
+              <circle cx="35" cy="38" r="5.5" fill="rgba(255,255,255,0.92)"/>
+              <circle cx="65" cy="38" r="5.5" fill="rgba(255,255,255,0.92)"/>
+              <path d="M 32 68 Q 50 53 68 68" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <span class="face-btn-label" style="color:#e74c3c">Dislike</span>
+          </button>
+
+          <!-- MEH — yellow, dot eyes, perfectly flat straight mouth -->
+          <button class="face-btn" id="btn-meh" aria-label="Meh">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="46" fill="#e6a800" stroke="#b07800" stroke-width="3"/>
+              <circle cx="35" cy="38" r="5.5" fill="rgba(255,255,255,0.92)"/>
+              <circle cx="65" cy="38" r="5.5" fill="rgba(255,255,255,0.92)"/>
+              <line x1="32" y1="66" x2="68" y2="66" stroke="rgba(255,255,255,0.92)" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <span class="face-btn-label" style="color:#f0c030">Meh</span>
+          </button>
+
+          <!-- LIKE — light green, dot eyes, gentle smile (shallow arc) -->
+          <button class="face-btn" id="btn-like" aria-label="Like">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="46" fill="#6dbf67" stroke="#3d9437" stroke-width="3"/>
+              <circle cx="35" cy="38" r="5.5" fill="rgba(255,255,255,0.92)"/>
+              <circle cx="65" cy="38" r="5.5" fill="rgba(255,255,255,0.92)"/>
+              <path d="M 32 64 Q 50 78 68 64" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <span class="face-btn-label" style="color:#6dbf67">Like</span>
+          </button>
+
+          <!-- LOVE — bright green, dot eyes, big open teeth smile (filled white semicircle) -->
+          <button class="face-btn" id="btn-love" aria-label="Love">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="46" fill="#27ae60" stroke="#1a7d42" stroke-width="3"/>
+              <circle cx="35" cy="38" r="5.5" fill="rgba(255,255,255,0.92)"/>
+              <circle cx="65" cy="38" r="5.5" fill="rgba(255,255,255,0.92)"/>
+              <!-- Filled white semicircle: straight top edge, curved bottom = open beaming smile -->
+              <path d="M 26 62 L 74 62 Q 50 86 26 62 Z" fill="rgba(255,255,255,0.92)"/>
+              <!-- Upper lip line for crispness -->
+              <line x1="26" y1="62" x2="74" y2="62" stroke="#27ae60" stroke-width="2"/>
+            </svg>
+            <span class="face-btn-label" style="color:#2ecc71">Love</span>
+          </button>
+
+        </div><!-- /.face-row -->
+
+        <!-- % Match + Recommendation paired row — fades in after 5 non-null answers.
+             Positioned below the four faces so it's front-and-centre once unlocked. -->
+        <div class="match-rec-row" id="match-rec-row">
+          <div class="live-match-block">
+            <span class="live-match-pct" id="live-match-pct">—</span>
+            <span class="live-match-label">Top match confidence</span>
+          </div>
+          <button class="btn-get-rec" id="btn-get-rec">
+            Give Me My Recommendation →
+          </button>
+        </div>
+
+        <!-- Skip — a subtle text link, not a button -->
+        <button class="skip-link" id="btn-skip">Skip — haven't tried it</button>
+
+        <!-- Unobtrusive guide link — small, below skip, opens in new tab -->
+        <a href="blog-beginners-guide.html" target="_blank" rel="noopener"
+           class="quiz-guide-link">New to NA beer? Read our beginner's guide ↗</a>
+
+      </div>
+    </div><!-- /#screen-quiz -->
+
+
+    <!-- ==================================================
+         SCREEN 3 — RESULTS (top 3, tabbed)
+    ================================================== -->
+    <div id="screen-results" class="screen">
+      <div class="screen-inner">
+
+        <!-- Top bar: back button -->
+        <div class="results-topbar">
+          <button class="back-btn" id="btn-results-back" aria-label="Go back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Back
+          </button>
+          <div></div>
+        </div>
+
+        <p class="results-eyebrow">Your perfect NA brew is...</p>
+
+        <!-- Tab buttons -->
+        <div class="results-tabs" role="tablist" aria-label="Match ranking">
+          <button class="tab-btn active" data-tab="0" role="tab" aria-selected="true">#1 Match</button>
+          <button class="tab-btn"        data-tab="1" role="tab" aria-selected="false">#2 Match</button>
+          <button class="tab-btn"        data-tab="2" role="tab" aria-selected="false">#3 Match</button>
+        </div>
+
+        <!-- Content area — populated & refreshed by renderTab() -->
+        <!-- Beer product image (or graceful branded placeholder) — built by renderTab() -->
+        <div class="result-image-wrap" id="result-image-wrap"></div>
+
+        <h2 class="results-beer-name" id="result-name">—</h2>
+        <p class="result-match-pct" id="result-match-pct">—</p>
+
+        <div class="results-meta">
+          <span class="results-brand"   id="result-brand">—</span>
+          <span class="style-badge"     id="result-style">—</span>
+          <span class="results-country" id="result-country">—</span>
+        </div>
+
+        <p class="results-desc"        id="result-desc">—</p>
+        <p class="results-explanation" id="result-explanation">—</p>
+
+        <!-- Horizontal flavor bar chart (8 dimensions) -->
+        <div class="flavor-card">
+          <p class="flavor-card-title">Flavor Profile</p>
+          <div id="flavor-rows"><!-- built by renderTab() --></div>
+        </div>
+
+        <!-- Find It Online button (Total Wine search) -->
+        <div class="results-actions">
+          <a class="btn-find-online" id="btn-find" href="#" target="_blank" rel="noopener noreferrer">
+            Find It Online ↗
+          </a>
+        </div>
+
+        <!-- Beginner's guide banner -->
+        <div class="results-guide-banner">
+          <span class="results-guide-banner-text">New to NA beer? Learn more before you buy.</span>
+          <a href="blog-beginners-guide.html" class="results-guide-link">
+            Read our beginner's guide →
+          </a>
+        </div>
+
+        <div class="results-cta-row">
+          <button class="btn-primary" id="btn-start-over">Start Over</button>
+        </div>
+
+      </div>
+    </div><!-- /#screen-results -->
+
+  </div><!-- /#app -->
+
+
+  <!-- ============================================================
+       APPLICATION JAVASCRIPT
+  ============================================================ -->
+  <script>
+    'use strict';
+
+    // ----------------------------------------------------------------
+    // CONSTANTS
+    // ----------------------------------------------------------------
+    const DIMS = ['hoppiness','bitterness','sweetness','maltiness',
+                  'body','carbonation','roastiness','fruitiness'];
+
+    // ----------------------------------------------------------------
+    // APP STATE
+    // ----------------------------------------------------------------
+    let state          = null;  // BeerAlgo quiz state object
+    let currentBeer    = null;  // Alcoholic beer currently shown on the card
+    let currentCluster = null;  // BEER_CLUSTERS entry for currentBeer's cluster
+    let topMatches     = [];    // populated by renderResults()
+    let activeTab      = 0;     // 0–2
+
+    // ----------------------------------------------------------------
+    // SCREEN MANAGEMENT
+    // ----------------------------------------------------------------
+    const screenEls = {
+      intro:   document.getElementById('screen-intro'),
+      quiz:    document.getElementById('screen-quiz'),
+      results: document.getElementById('screen-results'),
+    };
+
+    /** Fade in the named screen; fade out all others. */
+    function showScreen(name) {
+      for (const [key, el] of Object.entries(screenEls)) {
+        const on = key === name;
+        el.classList.toggle('active', on);
+        if (on) el.scrollTop = 0;
+      }
+      // The live % match row re-enables its own pointer-events when .visible, so a
+      // leftover visible row on the now-inactive quiz screen could sit over — and
+      // intercept clicks meant for — the intro or results screens. Clear it whenever
+      // we leave the quiz; re-entering the quiz recomputes it via updateLiveMatch().
+      if (name !== 'quiz') {
+        document.getElementById('match-rec-row').classList.remove('visible');
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // QUIZ ELEMENT REFS
+    // ----------------------------------------------------------------
+    const quizCard        = document.getElementById('quiz-card');
+    const cardCluster     = document.getElementById('card-cluster');
+    const cardClusterDesc = document.getElementById('card-cluster-desc');
+    const cardQuestion    = document.getElementById('card-question');
+    const backBtn         = document.getElementById('btn-back');
+    const matchRecRow     = document.getElementById('match-rec-row');
+    const liveMatchPct    = document.getElementById('live-match-pct');
+    const btnGetRec       = document.getElementById('btn-get-rec');
+
+    // Advance to the next quiz question: sets both currentBeer and currentCluster.
+    function advanceToNextBeer() {
+      currentBeer    = BeerAlgo.getNextBeer(state);
+      currentCluster = currentBeer
+        ? BEER_CLUSTERS.find(c => c.id === currentBeer.clusterId) || null
+        : null;
+    }
+
+    // ----------------------------------------------------------------
+    // MATCH % FORMULA
+    // Rescales cosine similarity (-1 to 1) into 50–100% range so
+    // the displayed number is always positive and encouraging.
+    // ----------------------------------------------------------------
+    function calcMatchPct(score) {
+      return Math.round(((score + 1) / 2) * 50 + 50);
+    }
+
+    // ----------------------------------------------------------------
+    // LIVE MATCH DISPLAY
+    // Shows the paired % match + recommendation row after 5 non-null
+    // answers. Both fade in together as a single unit.
+    // ----------------------------------------------------------------
+    function updateLiveMatch() {
+      const ready = state.questionCount >= 5;
+      matchRecRow.classList.toggle('visible', ready);
+      if (ready) {
+        const raw = BeerAlgo.getTopMatches(state, 1)[0].score;
+        liveMatchPct.textContent = `${calcMatchPct(raw)}% Match`;
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // RENDER QUESTION
+    // @param {boolean} fade — true = fade card out/in between questions
+    // ----------------------------------------------------------------
+    function renderQuestion(fade) {
+      // Show back button once at least one answer exists in history
+      backBtn.classList.toggle('hidden', state.history.length === 0);
+
+      function applyContent() {
+        cardCluster.textContent     = currentCluster ? currentCluster.name : '';
+        cardClusterDesc.textContent = currentCluster ? currentCluster.description : '';
+
+        // Build "How do you feel about beers like X, Y, or Z?" from cluster rep names
+        if (currentCluster && currentCluster.representativeIds.length >= 2) {
+          const repNames = currentCluster.representativeIds.slice(0, 3).map(id => {
+            const b = ALCOHOLIC_BEERS.find(x => x.id === id);
+            return b ? b.name : id;
+          }).filter(Boolean);
+
+          if (repNames.length >= 3) {
+            cardQuestion.textContent =
+              `How do you feel about beers like ${repNames[0]}, ${repNames[1]}, or ${repNames[2]}?`;
+          } else {
+            cardQuestion.textContent =
+              `How do you feel about beers like ${repNames[0]} or ${repNames[1]}?`;
+          }
+        } else {
+          cardQuestion.textContent = currentCluster
+            ? `How do you feel about ${currentCluster.name}?`
+            : '';
+        }
+      }
+
+      if (fade) {
+        quizCard.classList.add('fade-out');
+        setTimeout(() => {
+          applyContent();
+          quizCard.classList.remove('fade-out');
+          updateLiveMatch();
+        }, 220);
+      } else {
+        applyContent();
+        updateLiveMatch();
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // FLAVOR BAR CHART BUILDER
+    // Builds 8 animated bar rows into containerId for a given beer.
+    // ----------------------------------------------------------------
+    function buildFlavorBars(containerId, beer) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+
+      DIMS.forEach((dim, i) => {
+        const value = beer.ratings[dim]; // 1–10
+
+        const row = document.createElement('div');
+        row.className = 'flavor-row';
+
+        const label = document.createElement('span');
+        label.className   = 'flavor-dim-label';
+        label.textContent = dim;
+
+        const track = document.createElement('div');
+        track.className = 'flavor-bar-track';
+
+        const fill = document.createElement('div');
+        fill.className   = 'flavor-bar-fill';
+        fill.style.width = '0%';
+        track.appendChild(fill);
+
+        const num = document.createElement('span');
+        num.className   = 'flavor-dim-value';
+        num.textContent = value;
+
+        row.appendChild(label);
+        row.appendChild(track);
+        row.appendChild(num);
+        container.appendChild(row);
+
+        // Stagger bar fills for a polished reveal
+        setTimeout(() => {
+          fill.style.width = `${(value / 10) * 100}%`;
+        }, 120 + i * 55);
+      });
+    }
+
+    // ----------------------------------------------------------------
+    // BEER IMAGE + GRACEFUL FALLBACK
+    // Renders the recommended beer's product image into #result-image-wrap.
+    // If the beer has no imageUrl on file, or the image fails to load
+    // (onerror — 404, blocked hotlink, network error), we swap in a styled
+    // amber-on-dark placeholder showing the name + brand. A broken-image
+    // icon is therefore never shown.
+    // ----------------------------------------------------------------
+    function buildBeerImage(beer) {
+      const wrap = document.getElementById('result-image-wrap');
+      wrap.innerHTML = '';
+
+      const showPlaceholder = () => {
+        wrap.innerHTML =
+          '<div class="result-image-placeholder">' +
+            '<span class="ph-name"></span>' +
+            '<span class="ph-brand"></span>' +
+          '</div>';
+        // textContent (not innerHTML) so names like "Henry & Sally" stay safe
+        wrap.querySelector('.ph-name').textContent  = beer.name;
+        wrap.querySelector('.ph-brand').textContent = beer.brand;
+      };
+
+      if (beer.imageUrl) {
+        const img = document.createElement('img');
+        img.className = 'result-beer-image';
+        img.alt       = beer.name + ' — ' + beer.brand;
+        img.loading   = 'lazy';
+        img.onerror   = showPlaceholder;   // broken/blocked image → placeholder
+        img.src       = beer.imageUrl;
+        wrap.appendChild(img);
+      } else {
+        showPlaceholder();                 // no URL on file → placeholder now
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // RENDER TAB
+    // Switches active tab and repopulates content + % match score.
+    // ----------------------------------------------------------------
+    function renderTab(idx) {
+      // Update tab button active state
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        const on = i === idx;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      activeTab = idx;
+
+      const { beer, score, explanation } = topMatches[idx];
+      const matchPct = calcMatchPct(score);
+
+      buildBeerImage(beer);
+
+      document.getElementById('result-name').textContent        = beer.name;
+      document.getElementById('result-match-pct').textContent   = matchPct + '% Match';
+      document.getElementById('result-brand').textContent       = beer.brand;
+      document.getElementById('result-style').textContent       = beer.style;
+      document.getElementById('result-country').textContent     = beer.country;
+      document.getElementById('result-desc').textContent        = beer.description;
+      document.getElementById('result-explanation').textContent = explanation;
+
+      // Build Google search URL: "buy [name] [brand] non-alcoholic beer"
+      const nameEnc  = encodeURIComponent(beer.name).replace(/%20/g, '+');
+      const brandEnc = encodeURIComponent(beer.brand).replace(/%20/g, '+');
+      document.getElementById('btn-find').href =
+        `https://www.google.com/search?q=buy+${nameEnc}+${brandEnc}+non-alcoholic+beer`;
+
+      buildFlavorBars('flavor-rows', beer);
+    }
+
+    // ----------------------------------------------------------------
+    // RENDER RESULTS
+    // Fetches top 3 matches, renders first tab, shows results screen.
+    // ----------------------------------------------------------------
+    function renderResults() {
+      topMatches = BeerAlgo.getTopMatches(state, 3);
+      renderTab(0);
+      showScreen('results');
+    }
+
+    // ----------------------------------------------------------------
+    // ANSWER HANDLERS
+    // ----------------------------------------------------------------
+
+    /**
+     * Handle a face-button click (Love / Like / Meh / Dislike).
+     * Records the answer, advances to the next cluster question,
+     * and re-renders. If no more clusters remain, goes to results.
+     */
+    function handleRating(ratingValue) {
+      BeerAlgo.recordAnswer(state, currentBeer.id, ratingValue);
+      advanceToNextBeer();
+      if (!currentBeer) {
+        renderResults();
+      } else {
+        renderQuestion(true);
+      }
+    }
+
+    /** Handle Skip — records null, does NOT count toward questionCount. */
+    function handleSkip() {
+      BeerAlgo.recordAnswer(state, currentBeer.id, null);
+      advanceToNextBeer();
+      if (!currentBeer) {
+        renderResults();
+      } else {
+        renderQuestion(true);
+      }
+    }
+
+    /** Back on quiz screen — undo last answer and re-render. */
+    function handleQuizBack() {
+      BeerAlgo.undoLastAnswer(state);
+      advanceToNextBeer();
+      renderQuestion(false);
+    }
+
+    /** Back on results screen — undo last answer, return to quiz. */
+    function handleResultsBack() {
+      BeerAlgo.undoLastAnswer(state);
+      advanceToNextBeer();
+      renderQuestion(false);
+      showScreen('quiz');
+    }
+
+    // ----------------------------------------------------------------
+    // START / RESET
+    // ----------------------------------------------------------------
+    function startQuiz() {
+      state = BeerAlgo.createState();
+      advanceToNextBeer();
+      // Reset match/rec row to hidden state on fresh start
+      matchRecRow.classList.remove('visible');
+      renderQuestion(false);
+      showScreen('quiz');
+    }
+
+    // ----------------------------------------------------------------
+    // EVENT LISTENERS
+    // ----------------------------------------------------------------
+
+    // Intro → begin quiz
+    document.getElementById('btn-start')
+      .addEventListener('click', startQuiz);
+
+    // Face buttons → RATINGS values
+    document.getElementById('btn-dislike')
+      .addEventListener('click', () => handleRating(BeerAlgo.RATINGS.DISLIKE));
+    document.getElementById('btn-meh')
+      .addEventListener('click', () => handleRating(BeerAlgo.RATINGS.MEH));
+    document.getElementById('btn-like')
+      .addEventListener('click', () => handleRating(BeerAlgo.RATINGS.LIKE));
+    document.getElementById('btn-love')
+      .addEventListener('click', () => handleRating(BeerAlgo.RATINGS.LOVE));
+
+    // Skip → null answer
+    document.getElementById('btn-skip')
+      .addEventListener('click', handleSkip);
+
+    // Back arrows
+    document.getElementById('btn-back')
+      .addEventListener('click', handleQuizBack);
+    document.getElementById('btn-results-back')
+      .addEventListener('click', handleResultsBack);
+
+    // Give Me My Recommendation → go straight to results
+    document.getElementById('btn-get-rec')
+      .addEventListener('click', renderResults);
+
+    // Results tabs
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.addEventListener('click', () => renderTab(i));
+    });
+
+    // Start Over → return to intro
+    document.getElementById('btn-start-over')
+      .addEventListener('click', () => showScreen('intro'));
+
+  </script>
+</body>
+</html>

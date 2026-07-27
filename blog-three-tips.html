@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curious About Non-Alcoholic Beer? Three Tips To Try One — NA Beer Finder</title>
+  <meta name="description" content="Curious about non-alcoholic beer? Three simple tips to try your first one: start with a style you already like, drink it properly cold, and try it in a real beer moment.">
+  <meta name="keywords" content="how to try non-alcoholic beer, NA beer tips, first non-alcoholic beer, alcohol-free beer, getting started with NA beer">
+  <link rel="canonical" href="https://nabfinder.com/blog-three-tips.html">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NA Beer Finder">
+  <meta property="og:title" content="Curious About Non-Alcoholic Beer? Three Tips To Try One">
+  <meta property="og:description" content="Three simple tips to try your first non-alcoholic beer: start with a style you already like, drink it properly cold, and try it in a real beer moment.">
+  <meta property="og:url" content="https://nabfinder.com/blog-three-tips.html">
+  <meta property="og:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Curious About Non-Alcoholic Beer? Three Tips To Try One">
+  <meta name="twitter:description" content="Three simple tips to try your first non-alcoholic beer — start familiar, serve it cold, drink it in a real beer moment.">
+  <meta name="twitter:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #1a1a2e;
+      --accent:        #f5a623;
+      --accent-dim:    rgba(245, 166, 35, 0.15);
+      --accent-border: rgba(245, 166, 35, 0.25);
+      --text:          #f5f0e8;
+      --muted:         rgba(245, 240, 232, 0.50);
+      --card-bg:       rgba(255, 255, 255, 0.045);
+      --card-border:   rgba(245, 166, 35, 0.18);
+      --nav-h:         60px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-top: var(--nav-h);
+    }
+
+    /* ============================================================
+       SITE NAV
+    ============================================================ */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--bg);
+      border-bottom: 1px solid rgba(245, 166, 35, 0.12);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-link:hover  { color: var(--text); }
+    .nav-link.active { color: var(--accent); }
+
+    /* ============================================================
+       ARTICLE HERO
+    ============================================================ */
+    .article-hero {
+      position: relative;
+      background: linear-gradient(135deg, #7a5000 0%, #c07808 40%, #f5a623 80%, #e8c060 100%);
+      padding: 88px 28px 72px;
+      overflow: hidden;
+    }
+
+    /* Diagonal stripe texture over the gradient */
+    .article-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 20px,
+        rgba(26, 26, 46, 0.07) 20px,
+        rgba(26, 26, 46, 0.07) 21px
+      );
+      pointer-events: none;
+    }
+
+    .article-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .article-category {
+      display: inline-block;
+      background: rgba(26, 26, 46, 0.50);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .article-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      color: #1a1a2e;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: rgba(26, 26, 46, 0.70);
+      font-weight: 500;
+    }
+
+    .article-meta-sep {
+      opacity: 0.5;
+    }
+
+    /* ============================================================
+       ARTICLE BODY
+    ============================================================ */
+    .article-body {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 60px 28px 80px;
+    }
+
+    /* Back to blog breadcrumb */
+    .article-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      margin-bottom: 48px;
+      transition: color 0.2s;
+    }
+    .article-back:hover { color: var(--accent); }
+    .article-back svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* Section headings */
+    .article-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      color: var(--text);
+      line-height: 1.25;
+      margin: 52px 0 16px;
+    }
+
+    /* First h2 needs less top margin */
+    .article-h2:first-of-type { margin-top: 0; }
+
+    /* Sub-headings within sections */
+    .article-h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--accent);
+      line-height: 1.3;
+      margin: 32px 0 10px;
+      font-style: italic;
+    }
+
+    /* Body paragraphs */
+    .article-p {
+      font-size: 1.02rem;
+      color: var(--text);
+      opacity: 0.84;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .article-p:last-of-type { margin-bottom: 0; }
+
+    /* Intro paragraph — slightly larger */
+    .article-p.lead {
+      font-size: 1.1rem;
+      opacity: 0.88;
+      line-height: 1.80;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 24px;
+      margin: 44px 0;
+      line-height: 1.58;
+    }
+
+    /* Inline beer name highlight — amber + semi-bold so they pop when skimming */
+    .beer-name {
+      font-weight: 600;
+      font-style: normal;
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    /* Horizontal rule between major sections */
+    .article-rule {
+      border: none;
+      border-top: 1px solid rgba(245, 166, 35, 0.14);
+      margin: 52px 0;
+    }
+
+    /* Numbered/bulleted list */
+    .article-list {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .article-list li {
+      display: flex;
+      gap: 14px;
+      font-size: 1.02rem;
+      color: var(--text);
+      opacity: 0.84;
+      line-height: 1.7;
+    }
+
+    .article-list-marker {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    .article-cta {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 40px 36px;
+      text-align: center;
+      margin-top: 64px;
+    }
+
+    .article-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .article-cta p {
+      font-size: 0.97rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #1a1a2e;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 48px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245, 166, 35, 0.38);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      border-top: 1px solid rgba(245, 166, 35, 0.10);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy { font-size: 0.82rem; color: var(--muted); }
+
+    .footer-links { display: flex; gap: 24px; }
+
+    .footer-link {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: var(--accent); }
+
+    /* ============================================================
+       MOBILE
+    ============================================================ */
+    @media (max-width: 480px) {
+      .article-hero { padding: 64px 20px 52px; }
+      .article-body { padding: 44px 20px 60px; }
+      .article-cta { padding: 28px 20px; }
+      .nav-links { gap: 20px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PERSISTENT NAVIGATION
+       Active page: Blog
+  ============================================================ -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">NA Beer Finder</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="blog.html"  class="nav-link active">Blog</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       ARTICLE HERO
+  ============================================================ -->
+  <header class="article-hero">
+    <div class="article-hero-inner">
+      <span class="article-category">Getting Started</span>
+      <h1 class="article-hero-title">Curious About Non-Alcoholic Beer?<br>Three Tips To Try One</h1>
+      <div class="article-meta">
+        <span>NA Beer Finder Team</span>
+        <span class="article-meta-sep">·</span>
+        <time datetime="2026-06-20">June 20, 2026</time>
+        <span class="article-meta-sep">·</span>
+        <span>3 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       ARTICLE BODY
+  ============================================================ -->
+  <main>
+    <div class="article-body">
+
+      <!-- Back link -->
+      <a href="blog.html" class="article-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Blog
+      </a>
+
+      <!-- ---- INTRO ---- -->
+      <p class="article-p lead">
+        Non-alcoholic beer (NAB) is much better than it used to be. If your memory of it is a sad, thin beer substitute, those days are over. The new NABs are a significant upgrade.
+      </p>
+      <p class="article-p">
+        If you are curious to try, here are three simple tips.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- ---- TIP 1 ---- -->
+      <h2 class="article-h2">1. Start with a style you already like</h2>
+      <p class="article-p">
+        Do not begin with the strangest can on the shelf.
+      </p>
+      <p class="article-p">
+        If you like crisp lagers, try an NA lager or pilsner. If you like hazy IPAs, try an NA IPA. If you like wheat beers, start there.
+      </p>
+      <p class="article-p">
+        The goal is not to find the most impressive non-alcoholic beer in the world. The goal is to find one that fits your taste.
+      </p>
+      <p class="article-p">
+        Also, do not judge the whole category by one can. Regular beer has plenty of bad beer too. Non-alcoholic beer deserves the same fairness.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- ---- TIP 2 ---- -->
+      <h2 class="article-h2">2. Drink it properly cold</h2>
+      <p class="article-p">
+        This matters more than you think.
+      </p>
+      <p class="article-p">
+        Non-alcoholic beer is best when it is very cold. Not &ldquo;I put it in the fridge ten minutes ago&rdquo; cold. Actually cold.
+      </p>
+      <p class="article-p">
+        Chill the can. Use a cold glass if you want. Drink it fresh.
+      </p>
+      <p class="article-p">
+        Warm NAB is where good intentions go to die.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- ---- TIP 3 ---- -->
+      <h2 class="article-h2">3. Try it in a real beer moment</h2>
+      <p class="article-p">
+        Do not test your first non-alcoholic beer at 11:14 a.m. while standing in the kitchen like a suspicious scientist.
+      </p>
+      <p class="article-p">
+        Try it when you would normally want a beer.
+      </p>
+      <p class="article-p">
+        With pizza. After yard work. While grilling. During a game. On the porch. After a run. While making dinner.
+      </p>
+      <p class="article-p">
+        That is when NABs make the most sense. They replace the beer moment, not just the alcohol.
+      </p>
+      <p class="article-p">
+        You still get the cold can, the beer taste, and the small signal that the day has shifted into a better gear.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- ---- CLOSING ---- -->
+      <h2 class="article-h2">No manifesto needed</h2>
+      <p class="article-p">
+        Trying non-alcoholic beer does not mean you are switching teams. It just means your beer fridge got more interesting.
+      </p>
+      <p class="article-p">
+        Start familiar. Serve it cold. Drink it in a real beer moment.
+      </p>
+
+      <!-- ---- CTA SECTION ---- -->
+      <div class="article-cta">
+        <h2>Find your perfect NA beer</h2>
+        <p>Tell us about the beers you already love, and we'll match you to the non-alcoholic option most likely to suit your taste — in about two minutes.</p>
+        <a href="index.html" class="btn-primary">Take the Quiz</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2025 NA Beer Finder. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="blog.html"  class="footer-link">Blog</a>
+        <a href="about.html" class="footer-link">About</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

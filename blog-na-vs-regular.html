@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NA Beer vs. Regular Beer — What's Actually Different? — NA Beer Finder</title>
+  <meta name="description" content="How is non-alcoholic beer different from regular beer? How alcohol is removed, whether NA beer really tastes like beer, common misconceptions, and which styles come closest to the real thing.">
+  <meta name="keywords" content="NA beer vs regular beer, does non-alcoholic beer taste like beer, how alcohol is removed from beer, NA beer comparison, alcohol-free beer">
+  <link rel="canonical" href="https://nabfinder.com/blog-na-vs-regular.html">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NA Beer Finder">
+  <meta property="og:title" content="NA Beer vs. Regular Beer — What's Actually Different?">
+  <meta property="og:description" content="How alcohol is removed, whether NA beer really tastes like beer, common myths, and which styles come closest to their alcoholic counterparts.">
+  <meta property="og:url" content="https://nabfinder.com/blog-na-vs-regular.html">
+  <meta property="og:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NA Beer vs. Regular Beer — What's Actually Different?">
+  <meta name="twitter:description" content="How alcohol is removed, whether NA beer really tastes like beer, and which styles come closest.">
+  <meta name="twitter:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #1a1a2e;
+      --accent:        #f5a623;
+      --accent-dim:    rgba(245, 166, 35, 0.15);
+      --accent-border: rgba(245, 166, 35, 0.25);
+      --text:          #f5f0e8;
+      --muted:         rgba(245, 240, 232, 0.50);
+      --card-bg:       rgba(255, 255, 255, 0.045);
+      --card-border:   rgba(245, 166, 35, 0.18);
+      --nav-h:         60px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-top: var(--nav-h);
+    }
+
+    /* ============================================================
+       SITE NAV
+    ============================================================ */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--bg);
+      border-bottom: 1px solid rgba(245, 166, 35, 0.12);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-link:hover  { color: var(--text); }
+    .nav-link.active { color: var(--accent); }
+
+    /* ============================================================
+       ARTICLE HERO
+    ============================================================ */
+    .article-hero {
+      position: relative;
+      background: linear-gradient(135deg, #5a3000 0%, #9a5a00 40%, #d4860f 80%, #e8c060 100%);
+      padding: 88px 28px 72px;
+      overflow: hidden;
+    }
+
+    .article-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 20px,
+        rgba(26, 26, 46, 0.07) 20px,
+        rgba(26, 26, 46, 0.07) 21px
+      );
+      pointer-events: none;
+    }
+
+    .article-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .article-category {
+      display: inline-block;
+      background: rgba(26, 26, 46, 0.50);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .article-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      color: #1a1a2e;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: rgba(26, 26, 46, 0.70);
+      font-weight: 500;
+    }
+
+    .article-meta-sep { opacity: 0.5; }
+
+    /* ============================================================
+       ARTICLE BODY
+    ============================================================ */
+    .article-body {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 60px 28px 80px;
+    }
+
+    .article-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      margin-bottom: 48px;
+      transition: color 0.2s;
+    }
+    .article-back:hover { color: var(--accent); }
+    .article-back svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .article-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      color: var(--text);
+      line-height: 1.25;
+      margin: 52px 0 16px;
+    }
+
+    .article-h2:first-of-type { margin-top: 0; }
+
+    .article-h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--accent);
+      line-height: 1.3;
+      margin: 32px 0 10px;
+      font-style: italic;
+    }
+
+    .article-p {
+      font-size: 1.02rem;
+      color: var(--text);
+      opacity: 0.84;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .article-p:last-of-type { margin-bottom: 0; }
+
+    .article-p.lead {
+      font-size: 1.1rem;
+      opacity: 0.88;
+      line-height: 1.80;
+    }
+
+    .pull-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 24px;
+      margin: 44px 0;
+      line-height: 1.58;
+    }
+
+    .beer-name {
+      font-weight: 600;
+      font-style: normal;
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    .article-rule {
+      border: none;
+      border-top: 1px solid rgba(245, 166, 35, 0.14);
+      margin: 52px 0;
+    }
+
+    /* Comparison table */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 28px 0;
+      font-size: 0.94rem;
+    }
+
+    .comparison-table th {
+      background: rgba(245, 166, 35, 0.12);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.80rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(245, 166, 35, 0.20);
+    }
+
+    .comparison-table td {
+      padding: 11px 16px;
+      color: var(--text);
+      opacity: 0.82;
+      border-bottom: 1px solid rgba(245, 166, 35, 0.08);
+      line-height: 1.55;
+      vertical-align: top;
+    }
+
+    .comparison-table tr:last-child td { border-bottom: none; }
+
+    .comparison-table .col-style { width: 22%; font-weight: 600; opacity: 1; }
+    .comparison-table .verdict {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 12px;
+      padding: 2px 9px;
+    }
+    .verdict-excellent { background: rgba(39, 174, 96, 0.18); color: #6dbf67; }
+    .verdict-good      { background: rgba(245, 166, 35, 0.18); color: var(--accent); }
+    .verdict-variable  { background: rgba(245, 240, 232, 0.10); color: var(--muted); }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    .article-cta {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 40px 36px;
+      text-align: center;
+      margin-top: 64px;
+    }
+
+    .article-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .article-cta p {
+      font-size: 0.97rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #1a1a2e;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 48px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245, 166, 35, 0.38);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      border-top: 1px solid rgba(245, 166, 35, 0.10);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy { font-size: 0.82rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-link {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: var(--accent); }
+
+    /* ============================================================
+       MOBILE
+    ============================================================ */
+    @media (max-width: 600px) {
+      .comparison-table { font-size: 0.86rem; }
+      .comparison-table th,
+      .comparison-table td { padding: 9px 10px; }
+    }
+    @media (max-width: 480px) {
+      .article-hero { padding: 64px 20px 52px; }
+      .article-body { padding: 44px 20px 60px; }
+      .article-cta { padding: 28px 20px; }
+      .nav-links { gap: 20px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PERSISTENT NAVIGATION
+  ============================================================ -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">NA Beer Finder</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="blog.html"  class="nav-link active">Blog</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       ARTICLE HERO
+  ============================================================ -->
+  <header class="article-hero">
+    <div class="article-hero-inner">
+      <span class="article-category">Deep Dive</span>
+      <h1 class="article-hero-title">NA Beer vs. Regular Beer —<br>What's Actually Different?</h1>
+      <div class="article-meta">
+        <span>NA Beer Finder Team</span>
+        <span class="article-meta-sep">·</span>
+        <time datetime="2026-05-08">May 8, 2026</time>
+        <span class="article-meta-sep">·</span>
+        <span>8 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       ARTICLE BODY
+  ============================================================ -->
+  <main>
+    <div class="article-body">
+
+      <a href="blog.html" class="article-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Blog
+      </a>
+
+      <!-- INTRO -->
+      <p class="article-p lead">
+        Ask someone who's curious about NA beer what's holding them back, and you'll often hear the same thing: "I'm worried it won't taste like real beer." It's a fair concern. And the honest answer — like most honest answers — is more interesting than a simple yes or no.
+      </p>
+      <p class="article-p lead">
+        The taste gap between an NA beer and its alcoholic counterpart depends entirely on which beer you're talking about, who made it, and what method they used. At the premium end of the market, the gap has narrowed to the point where most people, in most moments, won't notice. Understanding why — and knowing which styles bridge the gap best — helps you shop smarter.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 1 -->
+      <h2 class="article-h2">What Is Alcohol Actually Doing in Beer?</h2>
+
+      <p class="article-p">
+        Before you can understand what changes when alcohol is removed, it helps to understand what alcohol contributes in the first place. It's doing more than you might expect.
+      </p>
+      <p class="article-p">
+        Alcohol contributes <strong style="color:var(--text)">warmth</strong> — that gentle heat at the back of the throat after a swallow that experienced beer drinkers have unconsciously learned to expect. It <strong style="color:var(--text)">carries and amplifies aroma</strong>, acting as a solvent that makes volatile aromatic compounds more expressive than they would be in water alone. It adds <strong style="color:var(--text)">body and weight</strong>, giving beer a sense of fullness and substance. And it affects the way carbonation is perceived, which influences the overall mouthfeel of every sip.
+      </p>
+      <p class="article-p">
+        Remove the alcohol, and you need to compensate for all of those effects — or accept that the beer will feel noticeably different. The entire quality gap between NA beers is almost entirely explained by how seriously each brewer took that compensation problem.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 2 -->
+      <h2 class="article-h2">The Styles That Translate Best</h2>
+
+      <h3 class="article-h3">IPAs and Pale Ales</h3>
+
+      <p class="article-p">
+        Hop-forward beers have adapted to NA format better than any other style. The reason is technical: the aromatic compounds responsible for hop character — citrus, pine, tropical fruit — are added late in the brewing process, often after fermentation via dry hopping. They don't depend on alcohol to survive or to express themselves. What you taste in a great IPA is largely still there in the NA version.
+      </p>
+      <p class="article-p">
+        <span class="beer-name">Athletic Brewing Run Wild IPA</span> is the benchmark most people reach for first — piney, moderately bitter, with a distinctive first-sip hop hit that reads unmistakably as an IPA. <span class="beer-name">Athletic Brewing Free Wave Hazy IPA</span> takes the same principle into NEIPA territory: soft, tropical, low bitterness, the kind of beer that would belong on a taproom menu even without the NA qualifier. <span class="beer-name">BrewDog Punk AF</span> — the alcohol-free version of BrewDog's flagship — is one of the strongest examples of an NA that directly mirrors an alcoholic original: fruity, zingy, unmistakably itself. <span class="beer-name">BrewDog Hazy AF Pale Ale</span> delivers the same for the softer, juicier end of the spectrum.
+      </p>
+
+      <h3 class="article-h3">Stouts and Porters</h3>
+
+      <p class="article-p">
+        Dark beer sceptics are consistently surprised by how well stout translates to NA form. The reason is simple once you know it: the roasted barley character that defines these beers — the coffee, the dark chocolate, the dry finish — comes from the malt, not the alcohol. None of that requires fermentation-derived alcohol to be present in the final glass.
+      </p>
+      <p class="article-p">
+        <span class="beer-name">Guinness 0.0</span> is the most striking demonstration of this in the market. Guinness's team spent years developing the cold filtration process that removes alcohol while preserving the nitrogen-charged creaminess of the original. Pour it correctly, watch it settle, and the experience is remarkably close to the real thing. <span class="beer-name">Big Drop Brewing Galactic Milk Stout</span> takes a different angle — richer, sweeter, built on lactose and dark chocolate — and proves that NA dark beer doesn't have to replicate a famous original to be genuinely impressive.
+      </p>
+
+      <div class="pull-quote">
+        "The roasted barley character that defines a great stout comes from the malt, not the alcohol — and it survives the NA brewing process almost entirely intact."
+      </div>
+
+      <h3 class="article-h3">Lagers</h3>
+
+      <p class="article-p">
+        Lager is the world's most-consumed style, and its NA representation ranges from excellent to merely adequate. The challenge is that lager is a clean, precise style where off-flavours or thinness are immediately obvious. There's nowhere to hide.
+      </p>
+      <p class="article-p">
+        At the premium end: <span class="beer-name">Lucky Saint Unfiltered Lager</span>, brewed in Germany with an extended cold-conditioning process, has the body and subtle malt complexity that distinguish it clearly from a stripped-down product. <span class="beer-name">Heineken 0.0</span> is the clean, accessible mass-market option — familiar, balanced, free of the metallic notes that plagued older NA lagers. It won't challenge your palate, but it will taste like a beer.
+      </p>
+
+      <h3 class="article-h3">Wheat Beers and Witbiers</h3>
+
+      <p class="article-p">
+        Here's a fact that surprises most people: the banana and clove esters that define a classic Hefeweizen or Witbier come from the yeast, not the alcohol. Since those esters are produced during fermentation rather than by the alcohol content itself, they survive the NA brewing process with unusual fidelity. <span class="beer-name">Mikkeller Weird Weather Witbier</span> and <span class="beer-name">Hoegaarden 0.0</span> are both excellent demonstrations — hazy, subtly spiced, with the characteristic yeasty character that makes the style so enjoyable. If wheat beers are your thing, the NA versions are often the closest of any style to their alcoholic counterparts.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 3 -->
+      <h2 class="article-h2">The Honest Differences</h2>
+
+      <p class="article-p">
+        Transparency is due. There are real differences that even the best NA producers are still working to fully solve.
+      </p>
+      <p class="article-p">
+        <strong style="color:var(--text)">Mouthfeel and body.</strong> Alcohol naturally contributes viscosity and weight to beer. Serious producers compensate with oats, wheat additions, nitrogen infusion for stouts, and careful carbonation management — but at the lightest end, the absence can still be faintly noticeable in a side-by-side comparison.
+      </p>
+      <p class="article-p">
+        <strong style="color:var(--text)">The warmth.</strong> That gentle heat at the back of the throat after a sip. Experienced drinkers notice its absence most during their first few NA beers, and usually stop noticing within a few sessions as the expectation recalibrates. Some people find, after a while, that they prefer the cleaner finish.
+      </p>
+      <p class="article-p">
+        <strong style="color:var(--text)">Freshness sensitivity.</strong> NA beer is generally more sensitive to age and temperature than alcoholic beer. Buy fresh where possible. Refrigerate.
+      </p>
+      <p class="article-p">
+        None of these are dealbreakers. For many beers, in many moments, the differences are barely detectable. And for some people — particularly those sensitive to alcohol's effects on sleep and energy — the absence of warmth is a feature rather than a bug.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 4 — COMPARISON TABLE -->
+      <h2 class="article-h2">Style-by-Style: How Close Is Close?</h2>
+
+      <p class="article-p">
+        A quick reference for the styles most commonly asked about:
+      </p>
+
+      <table class="comparison-table" aria-label="Style comparison between NA and regular beer">
+        <thead>
+          <tr>
+            <th class="col-style">Style</th>
+            <th>How well it translates</th>
+            <th>Best NA example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-style">IPA / Hazy IPA</td>
+            <td><span class="verdict verdict-excellent">Excellent</span> — hops survive the NA process cleanly</td>
+            <td><span class="beer-name">Athletic Brewing Free Wave</span>, <span class="beer-name">BrewDog Punk AF</span></td>
+          </tr>
+          <tr>
+            <td class="col-style">Stout / Porter</td>
+            <td><span class="verdict verdict-excellent">Excellent</span> — roast malt is independent of alcohol</td>
+            <td><span class="beer-name">Guinness 0.0</span>, <span class="beer-name">Big Drop Galactic Milk Stout</span></td>
+          </tr>
+          <tr>
+            <td class="col-style">Wheat / Witbier</td>
+            <td><span class="verdict verdict-excellent">Excellent</span> — yeast esters don't require ABV</td>
+            <td><span class="beer-name">Mikkeller Weird Weather Witbier</span>, <span class="beer-name">Hoegaarden 0.0</span></td>
+          </tr>
+          <tr>
+            <td class="col-style">Premium Lager</td>
+            <td><span class="verdict verdict-good">Good</span> — best examples are genuinely impressive</td>
+            <td><span class="beer-name">Lucky Saint Unfiltered Lager</span>, <span class="beer-name">Heineken 0.0</span></td>
+          </tr>
+          <tr>
+            <td class="col-style">Pale Ale</td>
+            <td><span class="verdict verdict-good">Good</span> — hop character carries; body slightly lighter</td>
+            <td><span class="beer-name">BrewDog Hazy AF Pale Ale</span>, <span class="beer-name">Athletic Brewing Run Wild</span></td>
+          </tr>
+          <tr>
+            <td class="col-style">Budget / Mass Lager</td>
+            <td><span class="verdict verdict-variable">Variable</span> — quality spans a wide range</td>
+            <td>Spend more; the difference is real</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 5 -->
+      <h2 class="article-h2">The Short Answer</h2>
+
+      <p class="article-p">
+        If you love IPAs, start with Athletic Brewing. If you love stouts, go straight to <span class="beer-name">Guinness 0.0</span>. If you drink lager most evenings, <span class="beer-name">Lucky Saint Unfiltered Lager</span> is likely to be the most satisfying starting point. If wheat beer is your thing, <span class="beer-name">Mikkeller Weird Weather Witbier</span> or <span class="beer-name">Hoegaarden 0.0</span> will probably surprise you with how accurate they feel.
+      </p>
+      <p class="article-p">
+        The beers that come closest to their alcoholic counterparts are made by producers who understand that NA brewing is its own craft — not a shortcut or a compromise, but a different technical challenge that requires its own solutions. When those solutions are applied with care, the results are genuinely good. And sometimes they're just a beer.
+      </p>
+
+      <!-- CTA -->
+      <div class="article-cta">
+        <h2>Find your NA match</h2>
+        <p>Tell us about the beers you already enjoy, and we'll recommend the non-alcoholic option most likely to suit your palate. Takes about two minutes.</p>
+        <a href="index.html" class="btn-primary">Take the Quiz</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2025 NA Beer Finder. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="blog.html"  class="footer-link">Blog</a>
+        <a href="about.html" class="footer-link">About</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

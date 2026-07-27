@@ -1,0 +1,9 @@
+# robots.txt for NA Beer Finder — nabfinder.com
+User-agent: *
+Allow: /
+
+# Keep test/dev artifacts out of the index
+Disallow: /tests/
+Disallow: /test.html
+
+Sitemap: https://nabfinder.com/sitemap.xml

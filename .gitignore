@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Test output artifacts
+test-results/
+playwright-report/
+tests/persona-report.html
+
+# Local backup / archive files
+beers.js.zip
+
+# OS / editor cruft
+.DS_Store
+.claude/settings.local.json

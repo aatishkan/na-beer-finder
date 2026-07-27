@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dry January and Beyond — How to Cut Back Without Giving Up the Experience — NA Beer Finder</title>
+  <meta name="description" content="An honest, non-preachy guide to drinking less for people who genuinely love beer — how NA beer fits in, navigating social situations, and finding an alcohol-free beer you'll actually enjoy.">
+  <meta name="keywords" content="Dry January, mindful drinking, cutting back on alcohol, non-alcoholic beer, sober curious, drink less beer">
+  <link rel="canonical" href="https://nabfinder.com/blog-dry-january.html">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NA Beer Finder">
+  <meta property="og:title" content="Dry January and Beyond — How to Cut Back Without Giving Up the Experience">
+  <meta property="og:description" content="An honest, non-preachy guide to drinking less for people who genuinely love beer — how NA beer fits in and how to find one you'll enjoy.">
+  <meta property="og:url" content="https://nabfinder.com/blog-dry-january.html">
+  <meta property="og:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dry January and Beyond">
+  <meta name="twitter:description" content="An honest, non-preachy guide to drinking less for people who genuinely love beer.">
+  <meta name="twitter:image" content="https://nabfinder.com/favicon.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #1a1a2e;
+      --accent:        #f5a623;
+      --accent-dim:    rgba(245, 166, 35, 0.15);
+      --accent-border: rgba(245, 166, 35, 0.25);
+      --text:          #f5f0e8;
+      --muted:         rgba(245, 240, 232, 0.50);
+      --card-bg:       rgba(255, 255, 255, 0.045);
+      --card-border:   rgba(245, 166, 35, 0.18);
+      --nav-h:         60px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-top: var(--nav-h);
+    }
+
+    /* ============================================================
+       SITE NAV
+    ============================================================ */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--bg);
+      border-bottom: 1px solid rgba(245, 166, 35, 0.12);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-link:hover  { color: var(--text); }
+    .nav-link.active { color: var(--accent); }
+
+    /* ============================================================
+       ARTICLE HERO
+    ============================================================ */
+    .article-hero {
+      position: relative;
+      background: linear-gradient(135deg, #3a2800 0%, #8a5800 40%, #c07808 80%, #e8b040 100%);
+      padding: 88px 28px 72px;
+      overflow: hidden;
+    }
+
+    .article-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 20px,
+        rgba(26, 26, 46, 0.07) 20px,
+        rgba(26, 26, 46, 0.07) 21px
+      );
+      pointer-events: none;
+    }
+
+    .article-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .article-category {
+      display: inline-block;
+      background: rgba(26, 26, 46, 0.50);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .article-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      color: #1a1a2e;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: rgba(26, 26, 46, 0.70);
+      font-weight: 500;
+    }
+
+    .article-meta-sep { opacity: 0.5; }
+
+    /* ============================================================
+       ARTICLE BODY
+    ============================================================ */
+    .article-body {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 60px 28px 80px;
+    }
+
+    .article-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      margin-bottom: 48px;
+      transition: color 0.2s;
+    }
+    .article-back:hover { color: var(--accent); }
+    .article-back svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .article-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      color: var(--text);
+      line-height: 1.25;
+      margin: 52px 0 16px;
+    }
+
+    .article-h2:first-of-type { margin-top: 0; }
+
+    .article-h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--accent);
+      line-height: 1.3;
+      margin: 32px 0 10px;
+      font-style: italic;
+    }
+
+    .article-p {
+      font-size: 1.02rem;
+      color: var(--text);
+      opacity: 0.84;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .article-p:last-of-type { margin-bottom: 0; }
+
+    .article-p.lead {
+      font-size: 1.1rem;
+      opacity: 0.88;
+      line-height: 1.80;
+    }
+
+    .pull-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 24px;
+      margin: 44px 0;
+      line-height: 1.58;
+    }
+
+    .beer-name {
+      font-weight: 600;
+      font-style: normal;
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    .article-rule {
+      border: none;
+      border-top: 1px solid rgba(245, 166, 35, 0.14);
+      margin: 52px 0;
+    }
+
+    .article-list {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .article-list li {
+      display: flex;
+      gap: 14px;
+      font-size: 1.02rem;
+      color: var(--text);
+      opacity: 0.84;
+      line-height: 1.7;
+    }
+
+    .article-list-marker {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* Mid-article inline CTA — softer than the closing CTA */
+    .inline-cta {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin: 40px 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .inline-cta-text {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .inline-cta-text strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .inline-cta-text span {
+      font-size: 0.90rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .btn-inline {
+      display: inline-block;
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      border-radius: 50px;
+      padding: 10px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+      transition: background 0.15s, color 0.15s;
+      flex-shrink: 0;
+    }
+    .btn-inline:hover {
+      background: var(--accent);
+      color: #1a1a2e;
+    }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    .article-cta {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 40px 36px;
+      text-align: center;
+      margin-top: 64px;
+    }
+
+    .article-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .article-cta p {
+      font-size: 0.97rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #1a1a2e;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 48px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245, 166, 35, 0.38);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      border-top: 1px solid rgba(245, 166, 35, 0.10);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy { font-size: 0.82rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-link {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: var(--accent); }
+
+    /* ============================================================
+       MOBILE
+    ============================================================ */
+    @media (max-width: 480px) {
+      .article-hero { padding: 64px 20px 52px; }
+      .article-body { padding: 44px 20px 60px; }
+      .article-cta { padding: 28px 20px; }
+      .inline-cta { flex-direction: column; gap: 14px; }
+      .nav-links { gap: 20px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PERSISTENT NAVIGATION
+  ============================================================ -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">NA Beer Finder</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="blog.html"  class="nav-link active">Blog</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       ARTICLE HERO
+  ============================================================ -->
+  <header class="article-hero">
+    <div class="article-hero-inner">
+      <span class="article-category">Mindful Drinking</span>
+      <h1 class="article-hero-title">Dry January and Beyond —<br>How to Cut Back Without<br>Giving Up the Experience</h1>
+      <div class="article-meta">
+        <span>NA Beer Finder Team</span>
+        <span class="article-meta-sep">·</span>
+        <time datetime="2026-01-09">January 9, 2026</time>
+        <span class="article-meta-sep">·</span>
+        <span>6 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       ARTICLE BODY
+  ============================================================ -->
+  <main>
+    <div class="article-body">
+
+      <a href="blog.html" class="article-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Blog
+      </a>
+
+      <!-- INTRO -->
+      <p class="article-p lead">
+        Let's start with something that rarely gets said plainly in these kinds of articles: cutting back is harder when you genuinely enjoy drinking beer. Not because beer is some uniquely irresistible substance, but because for most beer drinkers, it's tied up with moments that matter — an after-work wind-down, a Friday evening, a barbecue in the backyard, a sports match with friends. You're not trying to resist a craving. You're trying to find a way to still have those moments without the thing that used to be part of them.
+      </p>
+      <p class="article-p">
+        That's a different problem, and it deserves a different answer than most of these articles offer. This one tries to give it.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 1 -->
+      <h2 class="article-h2">Why People Cut Back — and None of the Reasons Are What You Think</h2>
+
+      <p class="article-p">
+        The reasons adults in their 30s, 40s, and 50s choose to drink less are rarely the reasons that appear in wellness content. Sleep is the most common one — even moderate drinking materially disrupts sleep quality, and once you've noticed that connection, it's genuinely hard to unnotice. Physical recovery is another: the morning after three beers at 25 is not the same as the morning after three beers at 43. Some people cut back after a health check nudges their thinking. Some try Dry January once as a reset and find they want to carry something forward from it. Some simply feel better with less alcohol in their system and decide that's worth pursuing.
+      </p>
+      <p class="article-p">
+        None of these reasons require you to dislike beer. You can love craft IPA and still decide you'd rather have one instead of three on a Tuesday night. You can be a lifelong stout drinker and want a way to enjoy a pub without the headache the next morning. Cutting back isn't quitting. It's adjusting the dial — and NA beer is one of the most practical tools available for doing that without feeling like you've given something up.
+      </p>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 2 -->
+      <h2 class="article-h2">What NA Beer Actually Solves</h2>
+
+      <p class="article-p">
+        The problem with most approaches to drinking less is that they leave you holding nothing. You're at a party with a glass of sparkling water while everyone else has something that looks like a proper drink. You're at a barbecue choosing between a Coke and "still or sparkling." The ritual has gone. The social prop has gone. Something has been lost, even if you don't regret the choice.
+      </p>
+      <p class="article-p">
+        NA beer solves that specific problem in a way that nothing else really does. It gives you something that looks like a beer, is served like a beer, and — if you choose well — tastes like a beer. The social experience is preserved. You can still clink glasses. You can still stand around a barbecue with something cold in your hand that isn't a soft drink. You can still order a pint.
+      </p>
+      <p class="article-p">
+        The catch, of course, is that this only works if you choose a NA beer you actually enjoy drinking. And that's where most people trip up the first time.
+      </p>
+
+      <div class="pull-quote">
+        "NA beer solves the specific problem most approaches to drinking less leave unsolved — the ritual, the social prop, the sense that you're still having a proper drink."
+      </div>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 3 -->
+      <h2 class="article-h2">How to Find a NA Beer You'll Actually Like</h2>
+
+      <p class="article-p">
+        The most common reason people try one NA beer, decide the category is disappointing, and never revisit it: they picked randomly. They grabbed something off a supermarket shelf with no reference to what they actually enjoy in a beer, ended up with something thin and vaguely sweet, and wrote off the entire category on the strength of one bad experience.
+      </p>
+      <p class="article-p">
+        The principle for choosing well is the same as choosing any beer: start from what you know you like.
+      </p>
+
+      <h3 class="article-h3">If you're an IPA drinker</h3>
+
+      <p class="article-p">
+        Start with <span class="beer-name">Athletic Brewing Run Wild IPA</span> or <span class="beer-name">Athletic Brewing Free Wave Hazy IPA</span>. Athletic is one of the best-selling craft beer brands in the United States — not just in the NA category, across all craft beer. The hop character is intact. The bitterness is there. These taste like serious beers made by people who care about beer.
+      </p>
+
+      <h3 class="article-h3">If you drink Guinness or stouts</h3>
+
+      <p class="article-p">
+        Go directly to <span class="beer-name">Guinness 0.0</span> and don't look at anything else first. Guinness spent years developing the cold filtration process that removes alcohol while preserving the nitrogen-charged creaminess the original is famous for. The roasted coffee character, the smooth head, the satisfying finish — they're all remarkably intact. It's the closest comparison between a NA beer and its alcoholic original anywhere in the market.
+      </p>
+
+      <h3 class="article-h3">If you're a lager person</h3>
+
+      <p class="article-p">
+        <span class="beer-name">Lucky Saint Unfiltered Lager</span> is the premium option — brewed in Germany with more body and depth than most NA lagers, genuinely substantial. For something more immediately familiar, <span class="beer-name">Heineken 0.0</span> is the clean, accessible choice that reliably hits the expected notes without any surprises.
+      </p>
+
+      <h3 class="article-h3">If you drink pale ales</h3>
+
+      <p class="article-p">
+        <span class="beer-name">Big Drop Brewing Pine Trail Pale Ale</span> and <span class="beer-name">Nirvana Brewery Hoppy Pale Ale</span> are both well-crafted options that deliver the gentle hop character and moderate bitterness the style is known for. For something sessionable and broadly easy-drinking without committing to a specific style first: <span class="beer-name">Partake Brewing Pale</span> is a reliable starting point — clean, lightly hoppy, built to be drunk rather than analysed.
+      </p>
+
+      <!-- Midway CTA -->
+      <div class="inline-cta">
+        <div class="inline-cta-text">
+          <strong>Not sure which NA beer matches your taste?</strong>
+          <span>Our two-minute quiz matches you to the best option based on the beers you already enjoy.</span>
+        </div>
+        <a href="index.html" class="btn-inline">Take the Quiz</a>
+      </div>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 4 -->
+      <h2 class="article-h2">Tips for Social Situations</h2>
+
+      <p class="article-p">
+        The social element of cutting back is underrated as a topic in most "mindful drinking" content. Here are a few things that actually work, from people who have done this.
+      </p>
+
+      <ol class="article-list">
+        <li>
+          <span class="article-list-marker">1</span>
+          <div>
+            <strong style="color:var(--text); display:block; margin-bottom:4px;">Get your drink first</strong>
+            If you arrive somewhere and order a NA beer before anyone's paying attention, you simply have a beer in your hand from the start. No conversation required. Nobody is going to inspect what's in your glass.
+          </div>
+        </li>
+        <li>
+          <span class="article-list-marker">2</span>
+          <div>
+            <strong style="color:var(--text); display:block; margin-bottom:4px;">Don't make it a thing</strong>
+            The people who find social situations most difficult are usually the ones who announce they're doing Dry January. If you treat it as unremarkable, it is unremarkable. Most people are too occupied with their own drinks to monitor yours.
+          </div>
+        </li>
+        <li>
+          <span class="article-list-marker">3</span>
+          <div>
+            <strong style="color:var(--text); display:block; margin-bottom:4px;">Know the menu before you need it</strong>
+            Many pubs and restaurants now stock at least one good NA option. Knowing what it is before you're standing at the bar eliminates the "uh, what do they have that's..." hesitation that draws exactly the attention you don't want.
+          </div>
+        </li>
+        <li>
+          <span class="article-list-marker">4</span>
+          <div>
+            <strong style="color:var(--text); display:block; margin-bottom:4px;">Have one good answer ready</strong>
+            "I'm not drinking tonight" and "I'm taking a break" are complete sentences that require no elaboration. And if you'd rather not have the conversation at all, "I'll have a Guinness — the 0.0 if you've got it" tells everyone everything they need to know about whether you're still a beer person.
+          </div>
+        </li>
+      </ol>
+
+      <hr class="article-rule">
+
+      <!-- SECTION 5 -->
+      <h2 class="article-h2">Beyond January — What Comes Next</h2>
+
+      <p class="article-p">
+        The most interesting thing about Dry January, for a lot of people, is what happens in February.
+      </p>
+      <p class="article-p">
+        Some people go straight back to their normal routine and treat it as a reset. That's completely valid. But a meaningful number of people discover that they actually enjoyed having a reliable NA option in their rotation — something to reach for on a Tuesday evening, or during a morning-after situation, or simply because they feel like a beer but don't want the associated cost. Not as a permanent replacement for the beers they love, but as one more option.
+      </p>
+      <p class="article-p">
+        <span class="beer-name">Wellbeing Brewing Intentional IPA</span> — the name itself tells you something about the audience it was built for — and <span class="beer-name">Partake Brewing Pale</span> have found exactly that place in a lot of people's fridges. Not as a monthly challenge, not as a statement, but as a practical choice that happens to taste good. The goal doesn't have to be abstinence. It doesn't have to be virtue. It can just be more flexibility — more options between "full pint" and "nothing." NA beer made that flexibility available in a way that didn't exist five years ago. If that's useful to you, it's there.
+      </p>
+
+      <!-- CTA -->
+      <div class="article-cta">
+        <h2>Ready to find your NA beer?</h2>
+        <p>Tell us about the beers you already love — IPAs, stouts, lagers, whatever you reach for — and we'll point you toward the non-alcoholic version most likely to actually satisfy you.</p>
+        <a href="index.html" class="btn-primary">Take the Quiz</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2025 NA Beer Finder. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="blog.html"  class="footer-link">Blog</a>
+        <a href="about.html" class="footer-link">About</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
